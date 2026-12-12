@@ -1,0 +1,50 @@
+@model List<GiveAid.Models.Query>
+@{
+    ViewData["Title"] = "User Queries Management";
+    var selectedStatus = ViewBag.SelectedStatus as QueryStatus?;
+}
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a asp-action="Index" class="btn @(selectedStatus == null ? "btn-ga-primary" : "btn-ga-secondary") btn-ga-sm">All Queries</a>
+    @foreach (QueryStatus st in Enum.GetValues(typeof(QueryStatus)))
+    {
+        <a asp-action="Index" asp-route-status="@st" class="btn @(selectedStatus == st ? "btn-ga-primary" : "btn-ga-secondary") btn-ga-sm">@st</a>
+    }
+</div>
+
+<div class="ga-card-static p-4">
+    <div class="table-responsive">
+        <table class="table ga-table mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Sender</th>
+                    <th>Subject</th>
+                    <th>Replies</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var q in Model)
+                {
+                    <tr>
+                        <td>#@q.Id</td>
+                        <td>
+                            <div class="fw-bold">@q.Name</div>
+                            <small class="text-body-warm">@q.Email</small>
+                        </td>
+                        <td class="fw-semibold">@q.Subject</td>
+                        <td>@q.Replies.Count</td>
+                        <td><span class="badge @(q.Status == QueryStatus.Resolved ? "bg-success" : q.Status == QueryStatus.InProgress ? "bg-warning text-dark" : "bg-dark")">@q.Status</span></td>
+                        <td class="small">@q.CreatedAt.ToString("MMM dd, yyyy")</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@q.Id" class="btn btn-ga-primary btn-ga-sm">Read &amp; Reply</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

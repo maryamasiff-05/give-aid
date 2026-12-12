@@ -1,0 +1,95 @@
+@model GiveAid.ViewModels.DonationReceiptViewModel
+@{
+    ViewData["Title"] = "Donation Receipt";
+    var d = Model.Donation;
+}
+
+<section class="ga-section bg-sage min-vh-75">
+    <div class="container">
+        <div class="no-print mb-4">
+            <partial name="_AlertsPartial" />
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="ga-card-static p-4 p-lg-5 bg-white">
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center border-bottom border-2 border-dark pb-4 mb-4 gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="ga-brand-badge" style="width: 48px; height: 48px; font-size: 1.3rem;">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </span>
+                            <div>
+                                <h2 class="mb-0">Official Donation Receipt</h2>
+                                <small class="text-body-warm">Give-AID NGO &amp; Charity Coalition</small>
+                            </div>
+                        </div>
+                        <span class="badge bg-success fs-6 px-3 py-2 rounded-pill border border-dark">
+                            <i class="fa-solid fa-check-circle me-1"></i> @d.Status
+                        </span>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-sm-6">
+                            <div class="small text-body-warm">Transaction ID</div>
+                            <div class="fw-bold fs-5"><code>@d.TransactionId</code></div>
+                        </div>
+                        <div class="col-sm-6 text-sm-end">
+                            <div class="small text-body-warm">Transaction Date</div>
+                            <div class="fw-bold">@d.DonatedAt.ToString("MMMM dd, yyyy HH:mm") UTC</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-offwhite border border-2 border-dark rounded-4 p-4 mb-4">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="small text-body-warm">Donor Name</div>
+                                <div class="fw-bold text-heading">@d.DonorName</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="small text-body-warm">Donor Email</div>
+                                <div class="fw-bold text-heading">@d.DonorEmail</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="small text-body-warm">Supported Cause</div>
+                                <div class="fw-bold text-heading">@Model.CauseTitle</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="small text-body-warm">Payment Reference</div>
+                                <div class="fw-bold text-heading">@d.PaymentMethod (•••• @d.CardLastFour)</div>
+                            </div>
+                            <div class="col-12 pt-3 border-top border-dark border-opacity-25 d-flex justify-content-between align-items-center">
+                                <span class="fs-5 fw-bold text-heading">Total Contribution</span>
+                                <span class="display-6 fw-bold text-orange">$@d.Amount.ToString("N2")</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="small text-body-warm mb-4">
+                        Issued by Give-AID &bull; @Model.OrganizationAddress &bull; @Model.OrganizationEmail
+                    </p>
+
+                    <div class="d-flex flex-wrap justify-content-between gap-2 no-print">
+                        <div class="d-flex gap-2">
+                            <button type="button" onclick="window.print()" class="btn btn-ga-dark">
+                                <i class="fa-solid fa-print"></i> Print Receipt
+                            </button>
+                            <a asp-action="Create" class="btn btn-ga-secondary">Donate Again</a>
+                        </div>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a asp-controller="Account" asp-action="Dashboard" class="btn btn-ga-primary">
+                                Go to My Dashboard <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-ga-primary">
+                                Return Home <i class="fa-solid fa-house"></i>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,52 @@
+@model List<GiveAid.Models.NGO>
+@{
+    ViewData["Title"] = "NGO Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="mb-0 text-body-warm">Register, edit, or manage NGO partners participating on Give-AID.</p>
+    <a asp-action="Create" class="btn btn-ga-primary btn-ga-sm"><i class="fa-solid fa-plus"></i> Add NGO</a>
+</div>
+
+<div class="ga-card-static p-4">
+    <div class="table-responsive">
+        <table class="table ga-table mb-0">
+            <thead>
+                <tr>
+                    <th>Logo</th>
+                    <th>NGO Name</th>
+                    <th>Location</th>
+                    <th>Contact</th>
+                    <th>Programmes</th>
+                    <th>Featured</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var n in Model)
+                {
+                    <tr>
+                        <td><img src="@n.LogoUrl" alt="@n.Name" class="rounded border border-dark bg-white p-1" style="width: 72px; height: 42px; object-fit: contain;" /></td>
+                        <td>
+                            <div class="fw-bold">@n.Name</div>
+                            <small class="text-body-warm">@n.RegistrationNumber</small>
+                        </td>
+                        <td class="small">@n.City, @n.Country</td>
+                        <td class="small">@n.Email<br />@n.Phone</td>
+                        <td>@n.Programmes.Count</td>
+                        <td><span class="badge @(n.IsFeatured ? "bg-success" : "bg-secondary")">@(n.IsFeatured ? "Featured" : "Standard")</span></td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@n.Id" class="btn btn-ga-secondary btn-ga-sm">Edit</a>
+                                <form asp-action="Delete" asp-route-id="@n.Id" method="post" onsubmit="return confirm('Delete this NGO?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

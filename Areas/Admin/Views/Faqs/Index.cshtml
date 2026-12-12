@@ -1,0 +1,45 @@
+@model List<GiveAid.Models.FaqItem>
+@{
+    ViewData["Title"] = "Help Centre FAQ Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="mb-0 text-body-warm">Manage Frequently Asked Questions shown in the public Help Centre.</p>
+    <a asp-action="Create" class="btn btn-ga-primary btn-ga-sm"><i class="fa-solid fa-plus"></i> Add FAQ</a>
+</div>
+
+<div class="ga-card-static p-4">
+    <div class="table-responsive">
+        <table class="table ga-table mb-0">
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Category</th>
+                    <th>Question</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var f in Model)
+                {
+                    <tr>
+                        <td>@f.DisplayOrder</td>
+                        <td><span class="ga-badge-upcoming">@f.Category</span></td>
+                        <td class="fw-semibold">@f.Question</td>
+                        <td><span class="badge @(f.IsPublished ? "bg-success" : "bg-secondary")">@(f.IsPublished ? "Published" : "Hidden")</span></td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@f.Id" class="btn btn-ga-secondary btn-ga-sm">Edit</a>
+                                <form asp-action="Delete" asp-route-id="@f.Id" method="post" onsubmit="return confirm('Delete this FAQ?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

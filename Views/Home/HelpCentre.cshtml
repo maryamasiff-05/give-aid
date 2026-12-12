@@ -1,0 +1,154 @@
+@model GiveAid.ViewModels.HelpCentreViewModel
+@{
+    ViewData["Title"] = "Help Centre";
+    var groupedFaqs = Model.Faqs.GroupBy(f => f.Category).ToList();
+}
+
+<section class="bg-sage border-bottom border-2 border-dark py-5">
+    <div class="container">
+        <span class="ga-section-eyebrow">Support &amp; Guidance</span>
+        <h1 class="display-5 mb-2">Give-AID Help Centre</h1>
+        <p class="lead text-body-warm mb-0" style="max-width: 720px;">
+            Everything you need to know about donating safely, registering an account, joining NGO programmes, and contacting our support team.
+        </p>
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        <partial name="_AlertsPartial" />
+
+        <!-- Quick Guides -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="ga-card-static p-4 h-100">
+                    <div class="ga-brand-badge mb-3"><i class="fa-solid fa-heart"></i></div>
+                    <h5>How to Donate</h5>
+                    <p class="small mb-3">Choose a cause, enter your amount, preview details, and confirm via simulated card checkout for an instant receipt.</p>
+                    <a asp-controller="Donation" asp-action="Create" class="small fw-bold text-orange text-decoration-none">Go to Donate &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="ga-card-static p-4 h-100">
+                    <div class="ga-brand-badge mb-3"><i class="fa-solid fa-user-plus"></i></div>
+                    <h5>How to Register</h5>
+                    <p class="small mb-3">Create a free Member account to unlock donation history, profile settings, friend invites, and query tracking.</p>
+                    <a asp-controller="Account" asp-action="Register" class="small fw-bold text-orange text-decoration-none">Register Now &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="ga-card-static p-4 h-100">
+                    <div class="ga-brand-badge mb-3"><i class="fa-solid fa-calendar-check"></i></div>
+                    <h5>How to Join Programmes</h5>
+                    <p class="small mb-3">Browse upcoming NGO events, read full details, and submit a single-click participation request from your account.</p>
+                    <a asp-controller="Programme" asp-action="Index" class="small fw-bold text-orange text-decoration-none">Browse Programmes &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="ga-card-static p-4 h-100">
+                    <div class="ga-brand-badge mb-3"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h5>Donation Information</h5>
+                    <p class="small mb-3">Academic demo payment simulator: full card numbers and CVVs are never persisted to SQL Server.</p>
+                    <a href="#submit-query" class="small fw-bold text-orange text-decoration-none">Ask Support &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <!-- FAQs -->
+            <div class="col-lg-7">
+                <span class="ga-section-eyebrow">Frequently Asked Questions</span>
+                <h2 class="mb-4">Answers to Common Questions</h2>
+
+                <div class="accordion" id="faqAccordion">
+                    @{ int idx = 0; }
+                    @foreach (var faq in Model.Faqs)
+                    {
+                        var collapseId = $"faqCollapse{idx}";
+                        var headingId = $"faqHeading{idx}";
+                        <div class="accordion-item border border-2 border-dark rounded-4 mb-3 overflow-hidden">
+                            <h2 class="accordion-header" id="@headingId">
+                                <button class="accordion-button @(idx == 0 ? "" : "collapsed") fw-bold bg-white text-heading" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#@collapseId" aria-expanded="@(idx == 0 ? "true" : "false")">
+                                    <span class="ga-badge-upcoming me-2">@faq.Category</span> @faq.Question
+                                </button>
+                            </h2>
+                            <div id="@collapseId" class="accordion-collapse collapse @(idx == 0 ? "show" : "")" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body bg-offwhite text-body-warm">
+                                    @faq.Answer
+                                </div>
+                            </div>
+                        </div>
+                        idx++;
+                    }
+                </div>
+
+                <!-- Contact Support Card -->
+                <div class="ga-card-static p-4 mt-4 bg-espresso text-offwhite">
+                    <h5 class="text-offwhite mb-3"><i class="fa-solid fa-headset text-orange me-2"></i>Direct Contact Support</h5>
+                    <div class="row g-3 small">
+                        <div class="col-sm-6">
+                            <div class="opacity-75">Support Email</div>
+                            <div class="fw-semibold">@Model.ContactSettings.GetValueOrDefault("Contact_Email", "support@giveaid.org")</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="opacity-75">Helpline Phone</div>
+                            <div class="fw-semibold">@Model.ContactSettings.GetValueOrDefault("Contact_Phone", "+1 (555) 234-8900")</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="opacity-75">Hours</div>
+                            <div class="fw-semibold">@Model.ContactSettings.GetValueOrDefault("Contact_Hours", "Mon – Sat, 9 AM – 6 PM")</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="opacity-75">Head Office</div>
+                            <div class="fw-semibold">@Model.ContactSettings.GetValueOrDefault("Contact_Address", "450 Solidarity Avenue, Chicago")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit a Query Form -->
+            <div class="col-lg-5" id="submit-query">
+                <div class="ga-card-static p-4 p-lg-5">
+                    <span class="ga-section-eyebrow">Raise a Query</span>
+                    <h3 class="mb-2">Submit a Support Query</h3>
+                    <p class="small mb-4">Our Admin team reads every query and posts replies directly to your dashboard.</p>
+
+                    <form asp-controller="Home" asp-action="SubmitHelpQuery" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="QueryForm.Name" class="form-label"></label>
+                            <input asp-for="QueryForm.Name" class="form-control" placeholder="Your full name" />
+                            <span asp-validation-for="QueryForm.Name" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="QueryForm.Email" class="form-label"></label>
+                            <input asp-for="QueryForm.Email" class="form-control" placeholder="you@example.com" />
+                            <span asp-validation-for="QueryForm.Email" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="QueryForm.Subject" class="form-label"></label>
+                            <input asp-for="QueryForm.Subject" class="form-control" placeholder="How can we help?" />
+                            <span asp-validation-for="QueryForm.Subject" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="QueryForm.Message" class="form-label"></label>
+                            <textarea asp-for="QueryForm.Message" rows="4" class="form-control" placeholder="Write your question or request in detail..."></textarea>
+                            <span asp-validation-for="QueryForm.Message" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-ga-primary w-100">
+                            <i class="fa-solid fa-paper-plane"></i> Submit Query
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

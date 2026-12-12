@@ -1,0 +1,387 @@
+@model GiveAid.ViewModels.UserDashboardViewModel
+@{
+    ViewData["Title"] = "Member Dashboard";
+}
+
+<section class="bg-sage border-bottom border-2 border-dark py-4">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <span class="ga-badge-orange mb-2 d-inline-block">Member Portal</span>
+                <h1 class="h2 mb-1">Welcome back, @Model.User.FullName!</h1>
+                <p class="small text-body-warm mb-0">
+                    <i class="fa-solid fa-envelope me-1 text-orange"></i> @Model.User.Email
+                    @if (!string.IsNullOrEmpty(Model.User.City))
+                    {
+                        <span>&nbsp;&bull;&nbsp;<i class="fa-solid fa-location-dot me-1 text-orange"></i> @Model.User.City, @Model.User.Country</span>
+                    }
+                </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Donation" asp-action="Create" class="btn btn-ga-primary btn-ga-sm">
+                    <i class="fa-solid fa-heart"></i> Make a Donation
+                </a>
+                <a asp-controller="Programme" asp-action="Index" class="btn btn-ga-secondary btn-ga-sm">
+                    <i class="fa-solid fa-calendar-check"></i> Browse Programmes
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ga-section py-5">
+    <div class="container">
+        <partial name="_AlertsPartial" />
+
+        <!-- Summary Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-sm-6 col-lg-3">
+                <div class="ga-card-static p-4 h-100">
+                    <div class="small text-body-warm fw-semibold mb-1">Total Contributed</div>
+                    <div class="display-6 fw-bold text-orange">$@Model.TotalDonatedAmount.ToString("N2")</div>
+                    <div class="small text-body-warm mt-1">@Model.TotalDonationsCount donation(s) recorded</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="ga-card-static p-4 h-100">
+                    <div class="small text-body-warm fw-semibold mb-1">Joined Programmes</div>
+                    <div class="display-6 fw-bold text-heading">@Model.JoinedProgrammes.Count</div>
+                    <div class="small text-body-warm mt-1">Active NGO initiatives</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="ga-card-static p-4 h-100">
+                    <div class="small text-body-warm fw-semibold mb-1">Submitted Queries</div>
+                    <div class="display-6 fw-bold text-heading">@Model.Queries.Count</div>
+                    <div class="small text-body-warm mt-1">Support &amp; admin replies</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="ga-card-static p-4 h-100">
+                    <div class="small text-body-warm fw-semibold mb-1">Friends Invited</div>
+                    <div class="display-6 fw-bold text-heading">@Model.Invitations.Count</div>
+                    <div class="small text-body-warm mt-1">Community outreach</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Pills for Dashboard Modules -->
+        <ul class="nav nav-pills gap-2 mb-4" id="userDashTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="btn btn-ga-secondary btn-ga-sm active" data-bs-toggle="pill" data-bs-target="#tab-donations" type="button">
+                    <i class="fa-solid fa-receipt me-1"></i> Donation History
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="btn btn-ga-secondary btn-ga-sm" data-bs-toggle="pill" data-bs-target="#tab-programmes" type="button">
+                    <i class="fa-solid fa-calendar-days me-1"></i> Joined Programmes
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="btn btn-ga-secondary btn-ga-sm" data-bs-toggle="pill" data-bs-target="#tab-queries" type="button">
+                    <i class="fa-solid fa-comments me-1"></i> Queries &amp; Replies
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="btn btn-ga-secondary btn-ga-sm" data-bs-toggle="pill" data-bs-target="#tab-invite" type="button">
+                    <i class="fa-solid fa-paper-plane me-1"></i> Invite Friends
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="btn btn-ga-secondary btn-ga-sm" data-bs-toggle="pill" data-bs-target="#tab-profile" type="button">
+                    <i class="fa-solid fa-user-gear me-1"></i> Account Settings
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- 1. Donation History -->
+            <div class="tab-pane fade show active" id="tab-donations">
+                <div class="ga-card-static p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="mb-0">Your Donation History</h4>
+                        <a asp-controller="Donation" asp-action="Create" class="btn btn-ga-primary btn-ga-sm">New Donation</a>
+                    </div>
+                    @if (!Model.Donations.Any())
+                    {
+                        <p class="text-body-warm mb-0">You haven't made any donations yet. Support a cause today!</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table ga-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <th>Cause</th>
+                                        <th>Amount</th>
+                                        <th>Method</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Receipt</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var d in Model.Donations)
+                                    {
+                                        <tr>
+                                            <td><code>@d.TransactionId</code></td>
+                                            <td class="fw-semibold">@(d.Cause?.Title ?? "Cause")</td>
+                                            <td class="fw-bold text-orange">$@d.Amount.ToString("N2")</td>
+                                            <td>@d.PaymentMethod (••@d.CardLastFour)</td>
+                                            <td>@d.DonatedAt.ToString("MMM dd, yyyy")</td>
+                                            <td>
+                                                <span class="badge @(d.Status == DonationStatus.Successful ? "bg-success" : d.Status == DonationStatus.Pending ? "bg-warning text-dark" : "bg-danger")">
+                                                    @d.Status
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a asp-controller="Donation" asp-action="Receipt" asp-route-id="@d.Id" class="btn btn-ga-secondary btn-ga-sm">
+                                                    View Receipt
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- 2. Joined Programmes -->
+            <div class="tab-pane fade" id="tab-programmes">
+                <div class="ga-card-static p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="mb-0">Joined NGO Programmes</h4>
+                        <a asp-controller="Programme" asp-action="Index" class="btn btn-ga-primary btn-ga-sm">Find Programmes</a>
+                    </div>
+                    @if (!Model.JoinedProgrammes.Any())
+                    {
+                        <p class="text-body-warm mb-0">You haven't joined any upcoming programmes yet.</p>
+                    }
+                    else
+                    {
+                        <div class="row g-3">
+                            @foreach (var pp in Model.JoinedProgrammes)
+                            {
+                                <div class="col-md-6">
+                                    <div class="border border-2 border-dark rounded-4 p-3 bg-offwhite h-100">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="ga-badge-upcoming">@pp.Status</span>
+                                            <small class="text-body-warm">Joined @pp.JoinedAt.ToString("MMM dd, yyyy")</small>
+                                        </div>
+                                        <h5 class="mb-1">@pp.Programme?.Title</h5>
+                                        <div class="small text-body-warm mb-2">
+                                            <i class="fa-solid fa-building-ngo text-orange me-1"></i> @pp.Programme?.NGO?.Name
+                                            &bull; <i class="fa-solid fa-location-dot text-orange ms-1 me-1"></i> @pp.Programme?.Location
+                                        </div>
+                                        @if (!string.IsNullOrEmpty(pp.InterestMessage))
+                                        {
+                                            <p class="small fst-italic mb-2">"@pp.InterestMessage"</p>
+                                        }
+                                        <a asp-controller="Programme" asp-action="Details" asp-route-id="@pp.ProgrammeId" class="small fw-bold text-orange text-decoration-none">
+                                            View Programme Details &rarr;
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- 3. Queries & Admin Replies -->
+            <div class="tab-pane fade" id="tab-queries">
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="ga-card-static p-4 h-100">
+                            <h4 class="mb-3">Your Submitted Queries</h4>
+                            @if (!Model.Queries.Any())
+                            {
+                                <p class="text-body-warm mb-0">No queries submitted yet.</p>
+                            }
+                            else
+                            {
+                                <div class="d-flex flex-column gap-3">
+                                    @foreach (var q in Model.Queries)
+                                    {
+                                        <div class="border border-2 border-dark rounded-4 p-3 bg-offwhite">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <h6 class="mb-0">@q.Subject</h6>
+                                                <span class="badge @(q.Status == QueryStatus.Resolved ? "bg-success" : q.Status == QueryStatus.InProgress ? "bg-warning text-dark" : "bg-dark")">
+                                                    @q.Status
+                                                </span>
+                                            </div>
+                                            <small class="text-body-warm d-block mb-2">@q.CreatedAt.ToString("MMM dd, yyyy")</small>
+                                            <p class="small mb-2">@q.Message</p>
+
+                                            @if (q.Replies.Any())
+                                            {
+                                                <div class="mt-2 pt-2 border-top border-dark border-opacity-25">
+                                                    @foreach (var reply in q.Replies.OrderBy(r => r.RepliedAt))
+                                                    {
+                                                        <div class="bg-white border border-dark rounded-3 p-2 mb-2 small">
+                                                            <strong class="text-orange"><i class="fa-solid fa-reply me-1"></i>Admin Reply (@reply.RepliedAt.ToString("MMM dd")):</strong>
+                                                            <div class="mt-1">@reply.ReplyMessage</div>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="ga-card-static p-4">
+                            <h4 class="mb-3">Raise a New Query</h4>
+                            <form asp-action="SubmitQuery" method="post">
+                                @Html.AntiForgeryToken()
+                                <div class="mb-3">
+                                    <label asp-for="QueryForm.Name" class="form-label"></label>
+                                    <input asp-for="QueryForm.Name" class="form-control" />
+                                    <span asp-validation-for="QueryForm.Name" class="text-danger small"></span>
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="QueryForm.Email" class="form-label"></label>
+                                    <input asp-for="QueryForm.Email" class="form-control" />
+                                    <span asp-validation-for="QueryForm.Email" class="text-danger small"></span>
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="QueryForm.Subject" class="form-label"></label>
+                                    <input asp-for="QueryForm.Subject" class="form-control" placeholder="Topic of your inquiry" />
+                                    <span asp-validation-for="QueryForm.Subject" class="text-danger small"></span>
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="QueryForm.Message" class="form-label"></label>
+                                    <textarea asp-for="QueryForm.Message" rows="4" class="form-control" placeholder="Write your message..."></textarea>
+                                    <span asp-validation-for="QueryForm.Message" class="text-danger small"></span>
+                                </div>
+                                <button type="submit" class="btn btn-ga-primary w-100">Submit Query</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Invite Friends -->
+            <div class="tab-pane fade" id="tab-invite">
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="ga-card-static p-4">
+                            <h4 class="mb-2">Invite Friends to Give-AID</h4>
+                            <p class="small text-body-warm mb-3">Send a personal invitation (simulated email saved in SQL Server).</p>
+                            <form asp-action="InviteFriend" method="post">
+                                @Html.AntiForgeryToken()
+                                <div class="mb-3">
+                                    <label asp-for="InviteForm.FriendEmail" class="form-label"></label>
+                                    <input asp-for="InviteForm.FriendEmail" class="form-control" placeholder="friend@example.com" />
+                                    <span asp-validation-for="InviteForm.FriendEmail" class="text-danger small"></span>
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="InviteForm.PersonalMessage" class="form-label"></label>
+                                    <textarea asp-for="InviteForm.PersonalMessage" rows="4" class="form-control"></textarea>
+                                    <span asp-validation-for="InviteForm.PersonalMessage" class="text-danger small"></span>
+                                </div>
+                                <button type="submit" class="btn btn-ga-primary w-100">
+                                    <i class="fa-solid fa-paper-plane"></i> Send Invitation
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="ga-card-static p-4 h-100">
+                            <h4 class="mb-3">Sent Invitations</h4>
+                            @if (!Model.Invitations.Any())
+                            {
+                                <p class="text-body-warm mb-0">You haven't invited any friends yet.</p>
+                            }
+                            else
+                            {
+                                <div class="table-responsive">
+                                    <table class="table ga-table mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Friend Email</th>
+                                                <th>Message</th>
+                                                <th>Sent Date</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var inv in Model.Invitations)
+                                            {
+                                                <tr>
+                                                    <td class="fw-semibold">@inv.FriendEmail</td>
+                                                    <td class="small">@inv.PersonalMessage</td>
+                                                    <td class="small">@inv.SentAt.ToString("MMM dd, yyyy")</td>
+                                                    <td><span class="ga-badge-upcoming">@inv.Status</span></td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Account Settings -->
+            <div class="tab-pane fade" id="tab-profile">
+                <div class="ga-card-static p-4 p-lg-5" style="max-width: 780px;">
+                    <h4 class="mb-3">Account &amp; Profile Settings</h4>
+                    <form asp-action="UpdateProfile" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="ProfileForm.FullName" class="form-label"></label>
+                                <input asp-for="ProfileForm.FullName" class="form-control" />
+                                <span asp-validation-for="ProfileForm.FullName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="ProfileForm.PhoneNumber" class="form-label"></label>
+                                <input asp-for="ProfileForm.PhoneNumber" class="form-control" />
+                                <span asp-validation-for="ProfileForm.PhoneNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="ProfileForm.Profession" class="form-label"></label>
+                                <input asp-for="ProfileForm.Profession" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="ProfileForm.Gender" class="form-label"></label>
+                                <select asp-for="ProfileForm.Gender" class="form-select">
+                                    <option value="">Prefer not to say</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Non-binary">Non-binary</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="ProfileForm.Address" class="form-label"></label>
+                                <input asp-for="ProfileForm.Address" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="ProfileForm.City" class="form-label"></label>
+                                <input asp-for="ProfileForm.City" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="ProfileForm.Country" class="form-label"></label>
+                                <input asp-for="ProfileForm.Country" class="form-control" />
+                            </div>
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn btn-ga-primary">Save Profile Changes</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

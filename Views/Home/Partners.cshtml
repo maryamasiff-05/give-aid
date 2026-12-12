@@ -1,0 +1,53 @@
+@model List<GiveAid.Models.Partner>
+@{
+    ViewData["Title"] = "Our Partners";
+}
+
+<section class="bg-sage border-bottom border-2 border-dark py-5">
+    <div class="container">
+        <span class="ga-section-eyebrow">Coalition Ecosystem</span>
+        <h1 class="display-5 mb-2">Our Partners &amp; Corporate Supporters</h1>
+        <p class="lead text-body-warm mb-0" style="max-width: 720px;">
+            Give-AID collaborates with generous corporations, foundations, and community organizations to amplify every dollar donated.
+        </p>
+    </div>
+</section>
+
+<section class="ga-section ga-section-dark">
+    <div class="container">
+        <div class="row g-4">
+            @foreach (var partner in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="ga-partner-card text-start align-items-stretch p-4">
+                        <div class="text-center border border-2 border-dark rounded-3 p-3 bg-offwhite mb-3">
+                            <img src="@(string.IsNullOrEmpty(partner.LogoUrl) ? "/images/partners/veridian-bank.svg" : partner.LogoUrl)"
+                                 alt="@partner.Name" class="img-fluid" style="max-height: 80px;" />
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="mb-0 text-heading">@partner.Name</h5>
+                            <span class="ga-badge-orange">@partner.PartnerType</span>
+                        </div>
+                        <p class="small text-body-warm flex-grow-1 mb-3">@partner.Description</p>
+                        @if (!string.IsNullOrEmpty(partner.WebsiteUrl))
+                        {
+                            <a href="@partner.WebsiteUrl" target="_blank" rel="noopener noreferrer" class="btn btn-ga-secondary btn-ga-sm align-self-start">
+                                Visit Partner <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="ga-section bg-offwhite">
+    <div class="container text-center">
+        <h3 class="mb-2">Interested in Partnering With Give-AID?</h3>
+        <p class="mb-4">Reach out to our coalition partnerships team to co-host programmes or match employee giving.</p>
+        <a asp-controller="Contact" asp-action="Index" class="btn btn-ga-primary">
+            Contact Partnerships Team <i class="fa-solid fa-envelope"></i>
+        </a>
+    </div>
+</section>

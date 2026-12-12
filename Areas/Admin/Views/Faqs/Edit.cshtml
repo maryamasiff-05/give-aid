@@ -1,0 +1,40 @@
+@model GiveAid.Models.FaqItem
+@{
+    ViewData["Title"] = "Edit FAQ";
+}
+
+<div class="ga-card-static p-4 p-lg-5" style="max-width: 720px;">
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label asp-for="Category" class="form-label"></label>
+                <input asp-for="Category" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DisplayOrder" class="form-label">Order</label>
+                <input asp-for="DisplayOrder" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Question" class="form-label"></label>
+                <input asp-for="Question" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Answer" class="form-label"></label>
+                <textarea asp-for="Answer" rows="5" class="form-control"></textarea>
+            </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input asp-for="IsPublished" class="form-check-input border-2 border-dark" />
+                    <label asp-for="IsPublished" class="form-check-label">Published</label>
+                </div>
+            </div>
+            <div class="col-12 d-flex gap-2 pt-2">
+                <button type="submit" class="btn btn-ga-primary">Update FAQ</button>
+                <a asp-action="Index" class="btn btn-ga-secondary">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /> }

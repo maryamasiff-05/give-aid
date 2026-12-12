@@ -1,0 +1,179 @@
+@model GiveAid.ViewModels.AdminDashboardViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl">
+        <div class="ga-card-static p-3 h-100">
+            <div class="small text-body-warm fw-semibold">Registered Users</div>
+            <div class="fs-2 fw-bold text-heading">@Model.TotalUsers</div>
+            <a asp-controller="Users" asp-action="Index" class="small text-orange text-decoration-none fw-semibold">Manage &rarr;</a>
+        </div>
+    </div>
+    <div class="col-6 col-xl">
+        <div class="ga-card-static p-3 h-100">
+            <div class="small text-body-warm fw-semibold">Total NGOs</div>
+            <div class="fs-2 fw-bold text-heading">@Model.TotalNGOs</div>
+            <a asp-controller="NGOs" asp-action="Index" class="small text-orange text-decoration-none fw-semibold">Manage &rarr;</a>
+        </div>
+    </div>
+    <div class="col-6 col-xl">
+        <div class="ga-card-static p-3 h-100">
+            <div class="small text-body-warm fw-semibold">Total Donations</div>
+            <div class="fs-2 fw-bold text-heading">@Model.TotalDonationsCount</div>
+            <a asp-controller="Donations" asp-action="Index" class="small text-orange text-decoration-none fw-semibold">Inspect &rarr;</a>
+        </div>
+    </div>
+    <div class="col-6 col-xl">
+        <div class="ga-card-static p-3 h-100">
+            <div class="small text-body-warm fw-semibold">Total Programmes</div>
+            <div class="fs-2 fw-bold text-heading">@Model.TotalProgrammes</div>
+            <a asp-controller="Programmes" asp-action="Index" class="small text-orange text-decoration-none fw-semibold">Manage &rarr;</a>
+        </div>
+    </div>
+    <div class="col-12 col-xl">
+        <div class="ga-card-static p-3 h-100 bg-espresso text-offwhite">
+            <div class="small opacity-75 fw-semibold">Total Donation Amount</div>
+            <div class="fs-2 fw-bold text-orange">$@Model.TotalDonationAmount.ToString("N2")</div>
+            <div class="small opacity-75">@Model.OpenQueriesCount open queries &bull; @Model.UnreadContactMessagesCount unread msgs</div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="ga-card-static p-4 h-100">
+            <h5 class="mb-3"><i class="fa-solid fa-chart-column text-orange me-2"></i>Donations by Cause ($)</h5>
+            <canvas id="causeChart" height="140"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="ga-card-static p-4 h-100">
+            <h5 class="mb-3"><i class="fa-solid fa-chart-line text-orange me-2"></i>Monthly Donation Trend</h5>
+            <canvas id="monthlyChart" height="185"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Tables -->
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="ga-card-static p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Recent Donations</h5>
+                <a asp-controller="Donations" asp-action="Index" class="btn btn-ga-secondary btn-ga-sm">View All</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table ga-table table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>TXN ID</th>
+                            <th>Donor</th>
+                            <th>Cause</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var d in Model.RecentDonations)
+                        {
+                            <tr>
+                                <td><code>@d.TransactionId</code></td>
+                                <td>@d.DonorName</td>
+                                <td class="small">@d.Cause?.Title</td>
+                                <td class="fw-bold text-orange">$@d.Amount.ToString("N2")</td>
+                                <td><span class="badge @(d.Status == DonationStatus.Successful ? "bg-success" : "bg-warning text-dark")">@d.Status</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="ga-card-static p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Recent Registered Users</h5>
+                <a asp-controller="Users" asp-action="Index" class="btn btn-ga-secondary btn-ga-sm">View All</a>
+            </div>
+            <ul class="list-group list-group-flush small">
+                @foreach (var u in Model.RecentUsers)
+                {
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-bold text-heading">@u.FullName</div>
+                            <div class="text-body-warm">@u.Email</div>
+                        </div>
+                        <span class="badge bg-sage text-heading border border-dark">@u.CreatedAt.ToString("MMM dd")</span>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <div class="ga-card-static p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Recent Queries</h5>
+                <a asp-controller="Queries" asp-action="Index" class="btn btn-ga-secondary btn-ga-sm">View All</a>
+            </div>
+            <ul class="list-group list-group-flush small">
+                @foreach (var q in Model.RecentQueries)
+                {
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                        <div>
+                            <a asp-controller="Queries" asp-action="Details" asp-route-id="@q.Id" class="fw-bold text-heading text-decoration-none">@q.Subject</a>
+                            <div class="text-body-warm">@q.Name</div>
+                        </div>
+                        <span class="badge @(q.Status == QueryStatus.Resolved ? "bg-success" : "bg-dark")">@q.Status</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const causeLabels = @Html.Raw(JsonSerializer.Serialize(Model.CauseLabels));
+    const causeTotals = @Html.Raw(JsonSerializer.Serialize(Model.CauseTotals));
+    const monthlyLabels = @Html.Raw(JsonSerializer.Serialize(Model.MonthlyLabels));
+    const monthlyTotals = @Html.Raw(JsonSerializer.Serialize(Model.MonthlyTotals));
+
+    new Chart(document.getElementById('causeChart'), {
+        type: 'bar',
+        data: {
+            labels: causeLabels,
+            datasets: [{
+                label: 'Donations ($)',
+                data: causeTotals,
+                backgroundColor: '#F96B00',
+                borderColor: '#0B0B0B',
+                borderWidth: 2,
+                borderRadius: 8
+            }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+
+    new Chart(document.getElementById('monthlyChart'), {
+        type: 'line',
+        data: {
+            labels: monthlyLabels,
+            datasets: [{
+                label: 'Monthly Total ($)',
+                data: monthlyTotals,
+                borderColor: '#281900',
+                backgroundColor: 'rgba(249, 107, 0, 0.18)',
+                borderWidth: 3,
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+</script>
+}

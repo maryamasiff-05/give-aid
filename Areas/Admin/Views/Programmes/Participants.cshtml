@@ -1,0 +1,48 @@
+@model GiveAid.Models.Programme
+@{
+    ViewData["Title"] = $"Participants — {Model.Title}";
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-ga-secondary btn-ga-sm"><i class="fa-solid fa-arrow-left"></i> Back to Programmes</a>
+</div>
+
+<div class="ga-card-static p-4">
+    <h5 class="mb-1">@Model.Title (@Model.Participants.Count / @Model.MaxParticipants)</h5>
+    <p class="small text-body-warm mb-4">Organized by @Model.NGO?.Name &bull; @Model.StartDate.ToString("MMM dd, yyyy")</p>
+
+    @if (!Model.Participants.Any())
+    {
+        <p class="text-body-warm mb-0">No members have joined this programme yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table ga-table mb-0">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Interest Note</th>
+                        <th>Joined</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Participants)
+                    {
+                        <tr>
+                            <td class="fw-bold">@p.FullName</td>
+                            <td>@p.Email</td>
+                            <td>@p.Phone</td>
+                            <td class="small">@(p.InterestMessage ?? "—")</td>
+                            <td class="small">@p.JoinedAt.ToString("MMM dd, yyyy")</td>
+                            <td><span class="ga-badge-upcoming">@p.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

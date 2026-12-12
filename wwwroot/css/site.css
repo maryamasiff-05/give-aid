@@ -1,0 +1,587 @@
+/* ==========================================================================
+   GIVE-AID DESIGN SYSTEM
+   Earthy, Warm, High-Contrast NGO & Charity Management Palette
+   ========================================================================== */
+
+:root {
+    --ga-sage: #DCE0C6;
+    --ga-sage-soft: #E8EBD8;
+    --ga-espresso: #281900;
+    --ga-espresso-light: #3A2606;
+    --ga-orange: #F96B00;
+    --ga-orange-hover: #E05E00;
+    --ga-heading: #1E170C;
+    --ga-body: #5A5448;
+    --ga-offwhite: #F7F5EE;
+    --ga-white: #FFFFFF;
+    --ga-border: #0B0B0B;
+    --ga-muted-border: rgba(11, 11, 11, 0.14);
+    --ga-radius-card: 18px;
+    --ga-radius-pill: 9999px;
+    --ga-shadow-soft: 0 12px 30px rgba(30, 23, 12, 0.08);
+    --ga-shadow-hard: 4px 4px 0px #0B0B0B;
+}
+
+/* Typography */
+html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--ga-body);
+    background-color: var(--ga-offwhite);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display, .navbar-brand {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ga-heading);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.text-espresso { color: var(--ga-espresso) !important; }
+.text-heading { color: var(--ga-heading) !important; }
+.text-body-warm { color: var(--ga-body) !important; }
+.text-orange { color: var(--ga-orange) !important; }
+.text-offwhite { color: var(--ga-offwhite) !important; }
+
+.bg-sage { background-color: var(--ga-sage) !important; }
+.bg-sage-soft { background-color: var(--ga-sage-soft) !important; }
+.bg-espresso { background-color: var(--ga-espresso) !important; color: var(--ga-offwhite) !important; }
+.bg-offwhite { background-color: var(--ga-offwhite) !important; }
+.bg-white-card { background-color: var(--ga-white) !important; }
+
+/* Navigation */
+.ga-navbar {
+    background-color: var(--ga-sage);
+    border-bottom: 2px solid var(--ga-border);
+    padding: 0.85rem 0;
+    transition: all 0.25s ease;
+}
+
+.ga-navbar .navbar-brand {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--ga-heading);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.ga-brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--ga-orange);
+    color: var(--ga-white);
+    border: 2px solid var(--ga-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    box-shadow: 2px 2px 0 var(--ga-border);
+}
+
+.ga-navbar .nav-link {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 0.94rem;
+    color: var(--ga-heading);
+    padding: 0.5rem 0.9rem !important;
+    border-radius: var(--ga-radius-pill);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ga-navbar .nav-link:hover,
+.ga-navbar .nav-link.active {
+    background-color: rgba(30, 23, 12, 0.08);
+    color: var(--ga-heading);
+}
+
+.ga-navbar .dropdown-menu {
+    border: 2px solid var(--ga-border);
+    border-radius: 14px;
+    box-shadow: var(--ga-shadow-hard);
+    background-color: var(--ga-white);
+    padding: 0.5rem;
+}
+
+.ga-navbar .dropdown-item {
+    border-radius: 8px;
+    font-size: 0.92rem;
+    padding: 0.5rem 0.9rem;
+    color: var(--ga-heading);
+    font-weight: 500;
+}
+
+.ga-navbar .dropdown-item:hover {
+    background-color: var(--ga-sage-soft);
+    color: var(--ga-orange);
+}
+
+/* Pill Buttons */
+.btn-ga-primary {
+    background-color: var(--ga-orange);
+    color: var(--ga-white);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border-radius: var(--ga-radius-pill);
+    border: 2px solid var(--ga-border);
+    padding: 0.7rem 1.75rem;
+    box-shadow: 3px 3px 0px var(--ga-border);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.btn-ga-primary:hover, .btn-ga-primary:focus {
+    background-color: var(--ga-orange-hover);
+    color: var(--ga-white);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--ga-border);
+}
+
+.btn-ga-secondary {
+    background-color: var(--ga-white);
+    color: var(--ga-heading);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border-radius: var(--ga-radius-pill);
+    border: 2px solid var(--ga-border);
+    padding: 0.7rem 1.75rem;
+    box-shadow: 3px 3px 0px var(--ga-border);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.btn-ga-secondary:hover, .btn-ga-secondary:focus {
+    background-color: var(--ga-sage-soft);
+    color: var(--ga-heading);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--ga-border);
+}
+
+.btn-ga-dark {
+    background-color: var(--ga-espresso);
+    color: var(--ga-offwhite);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border-radius: var(--ga-radius-pill);
+    border: 2px solid var(--ga-border);
+    padding: 0.65rem 1.5rem;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+}
+
+.btn-ga-dark:hover {
+    background-color: var(--ga-heading);
+    color: var(--ga-white);
+}
+
+.btn-ga-sm {
+    padding: 0.45rem 1.1rem;
+    font-size: 0.875rem;
+}
+
+/* Framed Media & Cards */
+.ga-media-frame {
+    border: 2px solid var(--ga-border);
+    border-radius: var(--ga-radius-card);
+    overflow: hidden;
+    background: var(--ga-white);
+    box-shadow: var(--ga-shadow-hard);
+}
+
+.ga-card {
+    background-color: var(--ga-white);
+    border: 2px solid var(--ga-border);
+    border-radius: var(--ga-radius-card);
+    box-shadow: var(--ga-shadow-soft);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.ga-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 6px 6px 0px var(--ga-border);
+}
+
+.ga-card-static {
+    background-color: var(--ga-white);
+    border: 2px solid var(--ga-border);
+    border-radius: var(--ga-radius-card);
+    box-shadow: var(--ga-shadow-soft);
+}
+
+.ga-partner-card {
+    background-color: var(--ga-white);
+    border: 2px solid var(--ga-border);
+    border-radius: 16px;
+    padding: 1.4rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ga-partner-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 4px 4px 0 var(--ga-orange);
+}
+
+/* Hero Section */
+.ga-hero {
+    background-color: var(--ga-sage);
+    border-bottom: 2px solid var(--ga-border);
+    padding: 4.5rem 0 5rem;
+    position: relative;
+}
+
+.ga-hero-title {
+    font-size: clamp(2.35rem, 4.5vw, 3.75rem);
+    line-height: 1.12;
+    color: var(--ga-heading);
+    margin-bottom: 1.25rem;
+}
+
+.ga-hero-subtitle {
+    font-size: 1.125rem;
+    color: var(--ga-body);
+    max-width: 560px;
+}
+
+.ga-doodle-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--ga-white);
+    border: 2px solid var(--ga-border);
+    border-radius: var(--ga-radius-pill);
+    padding: 0.35rem 1rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ga-heading);
+    box-shadow: 2px 2px 0 var(--ga-border);
+    margin-bottom: 1.25rem;
+}
+
+.ga-doodle-underline {
+    position: relative;
+    display: inline-block;
+}
+
+.ga-doodle-underline svg {
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 100%;
+    height: 14px;
+    pointer-events: none;
+}
+
+/* Section Spacing & Headers */
+.ga-section {
+    padding: 4.5rem 0;
+}
+
+.ga-section-eyebrow {
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ga-orange);
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.ga-section-dark {
+    background-color: var(--ga-espresso);
+    color: var(--ga-offwhite);
+    border-top: 2px solid var(--ga-border);
+    border-bottom: 2px solid var(--ga-border);
+}
+
+.ga-section-dark h2,
+.ga-section-dark h3,
+.ga-section-dark h4,
+.ga-section-dark h5 {
+    color: var(--ga-offwhite);
+}
+
+.ga-section-dark p,
+.ga-section-dark .text-muted {
+    color: rgba(247, 245, 238, 0.8) !important;
+}
+
+/* Impact Stat Cards */
+.ga-stat-box {
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(247, 245, 238, 0.22);
+    border-radius: var(--ga-radius-card);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    height: 100%;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ga-stat-box:hover {
+    border-color: var(--ga-orange);
+    transform: translateY(-3px);
+}
+
+.ga-stat-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.35rem;
+    font-weight: 800;
+    color: var(--ga-orange);
+    line-height: 1.15;
+}
+
+/* Progress Bar */
+.ga-progress {
+    height: 10px;
+    border-radius: 999px;
+    background-color: var(--ga-sage-soft);
+    border: 1px solid rgba(11, 11, 11, 0.2);
+    overflow: hidden;
+}
+
+.ga-progress-bar {
+    background-color: var(--ga-orange);
+}
+
+/* Forms & Inputs */
+.form-control, .form-select {
+    border: 2px solid rgba(11, 11, 11, 0.25);
+    border-radius: 12px;
+    padding: 0.65rem 0.95rem;
+    color: var(--ga-heading);
+    background-color: var(--ga-white);
+    font-family: 'Inter', sans-serif;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--ga-orange);
+    box-shadow: 0 0 0 0.2rem rgba(249, 107, 0, 0.18);
+}
+
+.form-label {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--ga-heading);
+    margin-bottom: 0.35rem;
+}
+
+/* Badges */
+.ga-badge-upcoming {
+    background-color: var(--ga-sage);
+    color: var(--ga-heading);
+    border: 1.5px solid var(--ga-border);
+    border-radius: var(--ga-radius-pill);
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.28rem 0.75rem;
+}
+
+.ga-badge-completed {
+    background-color: var(--ga-espresso);
+    color: var(--ga-offwhite);
+    border-radius: var(--ga-radius-pill);
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.28rem 0.75rem;
+}
+
+.ga-badge-orange {
+    background-color: var(--ga-orange);
+    color: var(--ga-white);
+    border-radius: var(--ga-radius-pill);
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.28rem 0.75rem;
+}
+
+/* Role Tabs on Auth Pages */
+.ga-role-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.ga-role-tab {
+    border: 2px solid var(--ga-border);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    background: var(--ga-offwhite);
+    color: var(--ga-heading);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.ga-role-tab.active {
+    background: var(--ga-espresso);
+    color: var(--ga-offwhite);
+    box-shadow: 3px 3px 0 var(--ga-orange);
+}
+
+/* Dashboard Sidebar & Admin Shell */
+.ga-admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.ga-admin-sidebar {
+    width: 270px;
+    background-color: var(--ga-espresso);
+    color: var(--ga-offwhite);
+    border-right: 2px solid var(--ga-border);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ga-admin-sidebar .nav-link {
+    color: rgba(247, 245, 238, 0.82);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.65rem 1.15rem;
+    border-radius: 10px;
+    margin: 0.15rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    transition: all 0.18s ease;
+}
+
+.ga-admin-sidebar .nav-link:hover,
+.ga-admin-sidebar .nav-link.active {
+    background-color: var(--ga-orange);
+    color: var(--ga-white);
+}
+
+.ga-admin-main {
+    flex: 1;
+    background-color: var(--ga-offwhite);
+    min-width: 0;
+}
+
+.ga-admin-topbar {
+    background-color: var(--ga-sage);
+    border-bottom: 2px solid var(--ga-border);
+    padding: 0.95rem 1.75rem;
+}
+
+/* Tables */
+.ga-table thead th {
+    background-color: var(--ga-sage-soft);
+    color: var(--ga-heading);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 2px solid var(--ga-border);
+    padding: 0.85rem 1rem;
+}
+
+.ga-table tbody td {
+    vertical-align: middle;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--ga-muted-border);
+    color: var(--ga-heading);
+}
+
+/* Footer */
+.ga-footer {
+    background-color: var(--ga-espresso);
+    color: var(--ga-offwhite);
+    border-top: 2px solid var(--ga-border);
+    padding: 4rem 0 2rem;
+}
+
+.ga-footer h5, .ga-footer h6 {
+    color: var(--ga-offwhite);
+}
+
+.ga-footer a {
+    color: rgba(247, 245, 238, 0.78);
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.ga-footer a:hover {
+    color: var(--ga-orange);
+}
+
+.ga-footer-divider {
+    border-color: rgba(247, 245, 238, 0.16);
+}
+
+/* Gallery Hover */
+.ga-gallery-card {
+    position: relative;
+    border: 2px solid var(--ga-border);
+    border-radius: var(--ga-radius-card);
+    overflow: hidden;
+    background: var(--ga-white);
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ga-border);
+}
+
+.ga-gallery-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.ga-gallery-card:hover img {
+    transform: scale(1.04);
+}
+
+/* Print Receipt Styling */
+@media print {
+    .no-print, .ga-navbar, .ga-footer {
+        display: none !important;
+    }
+    body {
+        background: #FFFFFF !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .ga-admin-wrapper {
+        flex-direction: column;
+    }
+    .ga-admin-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid var(--ga-border);
+    }
+}

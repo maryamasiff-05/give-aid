@@ -1,0 +1,20 @@
+@model GiveAid.Models.Partner
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-ga-secondary btn-ga-sm"><i class="fa-solid fa-arrow-left"></i> Back to Partners</a>
+</div>
+
+<div class="ga-card-static p-4 p-lg-5" style="max-width: 700px;">
+    <img src="@Model.LogoUrl" alt="@Model.Name" class="border border-2 border-dark rounded-3 p-2 bg-white mb-3" style="max-height: 90px;" />
+    <h3>@Model.Name</h3>
+    <span class="ga-badge-orange mb-3 d-inline-block">@Model.PartnerType</span>
+    <p>@Model.Description</p>
+    <div class="small text-body-warm mb-4">
+        <div><strong>Website:</strong> @Model.WebsiteUrl</div>
+        <div><strong>Contact Email:</strong> @Model.ContactEmail</div>
+    </div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-ga-primary btn-ga-sm">Edit Partner</a>
+</div>

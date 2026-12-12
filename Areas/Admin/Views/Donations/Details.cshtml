@@ -1,0 +1,34 @@
+@model GiveAid.Models.Donation
+@{
+    ViewData["Title"] = $"Donation {Model.TransactionId}";
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-ga-secondary btn-ga-sm"><i class="fa-solid fa-arrow-left"></i> Back to Donations</a>
+</div>
+
+<div class="ga-card-static p-4 p-lg-5" style="max-width: 780px;">
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+        <div>
+            <small class="text-body-warm">Transaction Reference</small>
+            <h4 class="mb-0"><code>@Model.TransactionId</code></h4>
+        </div>
+        <span class="badge @(Model.Status == DonationStatus.Successful ? "bg-success" : "bg-warning text-dark") fs-6 px-3 py-2">@Model.Status</span>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6"><strong>Donor Name:</strong> @Model.DonorName</div>
+        <div class="col-sm-6"><strong>Donor Email:</strong> @Model.DonorEmail</div>
+        <div class="col-sm-6"><strong>Phone:</strong> @(Model.DonorPhone ?? "—")</div>
+        <div class="col-sm-6"><strong>Address:</strong> @(Model.DonorAddress ?? "—")</div>
+        <div class="col-sm-6"><strong>Cause:</strong> @Model.Cause?.Title</div>
+        <div class="col-sm-6"><strong>Amount:</strong> <span class="fw-bold text-orange">$@Model.Amount.ToString("N2")</span></div>
+        <div class="col-sm-6"><strong>Payment Method:</strong> @Model.PaymentMethod (•••• @Model.CardLastFour)</div>
+        <div class="col-sm-6"><strong>Date:</strong> @Model.DonatedAt.ToString("MMM dd, yyyy HH:mm") UTC</div>
+        <div class="col-12"><strong>Notes:</strong> @(Model.Notes ?? "None")</div>
+    </div>
+
+    <a asp-area="" asp-controller="Donation" asp-action="Receipt" asp-route-id="@Model.Id" target="_blank" class="btn btn-ga-primary btn-ga-sm">
+        <i class="fa-solid fa-receipt"></i> Open Printable Receipt
+    </a>
+</div>

@@ -1,0 +1,58 @@
+@model GiveAid.ViewModels.CauseFormViewModel
+@{
+    ViewData["Title"] = "Edit Donation Cause";
+}
+
+<div class="ga-card-static p-4 p-lg-5" style="max-width: 780px;">
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ExistingImageUrl" />
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DisplayOrder" class="form-label"></label>
+                <input asp-for="DisplayOrder" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="GoalAmount" class="form-label"></label>
+                <input asp-for="GoalAmount" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ImageFile" class="form-label">Replace Cause Image</label>
+                <input asp-for="ImageFile" type="file" accept="image/*" class="form-control" />
+                <span asp-validation-for="ImageFile" class="text-danger small"></span>
+            </div>
+            @if (!string.IsNullOrEmpty(Model.ExistingImageUrl))
+            {
+                <div class="col-12">
+                    <img src="@Model.ExistingImageUrl" alt="Current" class="rounded border border-2 border-dark" style="max-height: 110px;" />
+                </div>
+            }
+            <div class="col-12">
+                <label asp-for="ShortDescription" class="form-label"></label>
+                <input asp-for="ShortDescription" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" rows="4" class="form-control"></textarea>
+            </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input asp-for="IsActive" class="form-check-input border-2 border-dark" />
+                    <label asp-for="IsActive" class="form-check-label">Active</label>
+                </div>
+            </div>
+            <div class="col-12 d-flex gap-2 pt-2">
+                <button type="submit" class="btn btn-ga-primary">Update Cause</button>
+                <a asp-action="Index" class="btn btn-ga-secondary">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /> }

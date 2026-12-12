@@ -1,0 +1,24 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <rect width="800" height="560" fill="#F7F5EE"/>
+  <circle cx="640" cy="120" r="160" fill="#DCE0C6"/>
+  <circle cx="150" cy="440" r="140" fill="#E8EBD8"/>
+  <!-- Stylized Community Circle & Helping Hands -->
+  <path d="M120 430 C210 340, 320 340, 400 410 C480 340, 590 340, 680 430" stroke="#281900" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <rect x="190" y="150" width="420" height="250" rx="28" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="6"/>
+  <rect x="220" y="180" width="160" height="190" rx="18" fill="#DCE0C6" stroke="#0B0B0B" stroke-width="4"/>
+  <!-- Heart emblem -->
+  <path d="M300 295 C300 295 250 262 250 232 C250 214 265 202 282 202 C292 202 298 208 300 214 C302 208 308 202 318 202 C335 202 350 214 350 232 C350 262 300 295 300 295 Z" fill="#F96B00" stroke="#0B0B0B" stroke-width="4"/>
+  <!-- People silhouettes & stats -->
+  <circle cx="470" cy="230" r="24" fill="#281900"/>
+  <path d="M432 292 C432 268 508 268 508 292" fill="#F96B00" stroke="#0B0B0B" stroke-width="3"/>
+  <circle cx="535" cy="238" r="20" fill="#5A5448"/>
+  <path d="M504 292 C504 272 566 272 566 292" fill="#DCE0C6" stroke="#0B0B0B" stroke-width="3"/>
+  <rect x="415" y="318" width="165" height="18" rx="9" fill="#DCE0C6"/>
+  <rect x="415" y="346" width="120" height="14" rx="7" fill="#281900"/>
+  <!-- Floating badge -->
+  <rect x="520" y="75" width="210" height="68" rx="34" fill="#F96B00" stroke="#0B0B0B" stroke-width="4"/>
+  <text x="625" y="116" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="22" fill="#FFFFFF">100% Verified NGOs</text>
+  <!-- Doodle stars -->
+  <path d="M115 110 L123 130 L143 138 L123 146 L115 166 L107 146 L87 138 L107 130 Z" fill="#F96B00" stroke="#0B0B0B" stroke-width="3"/>
+  <circle cx="690" cy="465" r="14" fill="#F96B00" stroke="#0B0B0B" stroke-width="3"/>
+</svg>

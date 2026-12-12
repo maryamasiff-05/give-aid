@@ -1,0 +1,76 @@
+@model List<GiveAid.Models.ContactMessage>
+@{
+    ViewData["Title"] = "Contact Us Management";
+    var settingsForm = ViewBag.SettingsForm as GiveAid.ViewModels.ContactSettingsEditViewModel ?? new GiveAid.ViewModels.ContactSettingsEditViewModel();
+}
+
+<div class="row g-4">
+    <!-- Edit Contact Info -->
+    <div class="col-lg-5">
+        <div class="ga-card-static p-4">
+            <h5 class="mb-3"><i class="fa-solid fa-pen-to-square text-orange me-2"></i>Edit Public Contact Information</h5>
+            <form asp-action="UpdateSettings" method="post">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label class="form-label">Office Address</label>
+                    <input name="Address" value="@settingsForm.Address" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Support Email</label>
+                    <input name="Email" type="email" value="@settingsForm.Email" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Helpline Phone</label>
+                    <input name="Phone" value="@settingsForm.Phone" class="form-control" required />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Support Hours</label>
+                    <input name="Hours" value="@settingsForm.Hours" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-ga-primary w-100">Save Contact Information</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Contact Messages -->
+    <div class="col-lg-7">
+        <div class="ga-card-static p-4">
+            <h5 class="mb-3"><i class="fa-solid fa-inbox text-orange me-2"></i>Incoming Contact Messages (@Model.Count)</h5>
+            @if (!Model.Any())
+            {
+                <p class="text-body-warm mb-0">No contact messages received yet.</p>
+            }
+            else
+            {
+                <div class="d-flex flex-column gap-3">
+                    @foreach (var m in Model)
+                    {
+                        <div class="border border-2 border-dark rounded-4 p-3 @(m.IsRead ? "bg-offwhite" : "bg-sage-soft")">
+                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                <div>
+                                    <h6 class="mb-0">@m.Subject</h6>
+                                    <small class="text-body-warm">@m.Name (@m.Email) &bull; @m.CreatedAt.ToString("MMM dd, yyyy HH:mm")</small>
+                                </div>
+                                <span class="badge @(m.IsRead ? "bg-secondary" : "bg-danger")">@(m.IsRead ? "Read" : "New")</span>
+                            </div>
+                            <p class="small mt-2 mb-3">@m.Message</p>
+                            <div class="d-flex gap-2">
+                                @if (!m.IsRead)
+                                {
+                                    <form asp-action="MarkRead" asp-route-id="@m.Id" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-ga-secondary btn-ga-sm">Mark as Read</button>
+                                    </form>
+                                }
+                                <form asp-action="DeleteMessage" asp-route-id="@m.Id" method="post" onsubmit="return confirm('Delete this message?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

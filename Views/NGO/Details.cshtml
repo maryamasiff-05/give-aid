@@ -1,0 +1,81 @@
+@model GiveAid.Models.NGO
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<section class="bg-sage border-bottom border-2 border-dark py-5">
+    <div class="container">
+        <a asp-action="Index" class="small fw-bold text-heading text-decoration-none mb-3 d-inline-block">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back to All NGOs
+        </a>
+        <div class="row align-items-center g-4">
+            <div class="col-md-3">
+                <div class="ga-media-frame p-3 bg-white text-center">
+                    <img src="@(string.IsNullOrEmpty(Model.LogoUrl) ? "/images/ngos/horizon-care.svg" : Model.LogoUrl)" alt="@Model.Name" class="img-fluid" />
+                </div>
+            </div>
+            <div class="col-md-9">
+                <span class="ga-badge-orange mb-2 d-inline-block">Reg # @Model.RegistrationNumber</span>
+                <h1 class="display-6 mb-2">@Model.Name</h1>
+                <p class="lead text-body-warm mb-3">@Model.Mission</p>
+                <div class="d-flex flex-wrap gap-3 small fw-semibold text-heading">
+                    <span><i class="fa-solid fa-location-dot text-orange me-1"></i> @Model.Address, @Model.City, @Model.Country</span>
+                    @if (!string.IsNullOrEmpty(Model.Email))
+                    {
+                        <span><i class="fa-solid fa-envelope text-orange me-1"></i> @Model.Email</span>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Phone))
+                    {
+                        <span><i class="fa-solid fa-phone text-orange me-1"></i> @Model.Phone</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <div class="ga-card-static p-4">
+                    <h4 class="mb-3">About @Model.Name</h4>
+                    <p>@Model.Description</p>
+                    <hr />
+                    <a asp-controller="Donation" asp-action="Create" class="btn btn-ga-primary w-100">
+                        <i class="fa-solid fa-heart"></i> Donate to Support Causes
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <h3 class="mb-4">Programmes by @Model.Name</h3>
+                @if (!Model.Programmes.Any())
+                {
+                    <div class="ga-card-static p-4">No programmes listed yet for this NGO.</div>
+                }
+                else
+                {
+                    <div class="d-flex flex-column gap-3">
+                        @foreach (var prog in Model.Programmes)
+                        {
+                            <div class="ga-card p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="@(prog.Status == ProgrammeStatus.Upcoming ? "ga-badge-upcoming" : "ga-badge-completed")">
+                                        @prog.Status
+                                    </span>
+                                    <small class="fw-semibold text-body-warm">@prog.StartDate.ToString("MMM dd, yyyy")</small>
+                                </div>
+                                <h5 class="mb-1">@prog.Title</h5>
+                                <p class="small text-body-warm mb-2"><i class="fa-solid fa-location-dot text-orange me-1"></i> @prog.Location</p>
+                                <p class="small mb-3">@prog.Description</p>
+                                <a asp-controller="Programme" asp-action="Details" asp-route-id="@prog.Id" class="btn btn-ga-primary btn-ga-sm">
+                                    @(prog.Status == ProgrammeStatus.Upcoming ? "Join Programme" : "View Details")
+                                </a>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

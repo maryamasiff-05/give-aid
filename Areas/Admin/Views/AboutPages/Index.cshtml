@@ -1,0 +1,44 @@
+@model List<GiveAid.Models.AboutPage>
+@{
+    ViewData["Title"] = "About Us Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="mb-0 text-body-warm">Edit the 7 core About Us pages displayed on the public website.</p>
+    <a asp-action="Create" class="btn btn-ga-primary btn-ga-sm"><i class="fa-solid fa-plus"></i> Add About Page</a>
+</div>
+
+<div class="ga-card-static p-4">
+    <div class="table-responsive">
+        <table class="table ga-table mb-0">
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Page Title</th>
+                    <th>Slug</th>
+                    <th>Last Updated</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.DisplayOrder</td>
+                        <td class="fw-bold">@p.Title</td>
+                        <td><code>@p.Slug</code></td>
+                        <td class="small">@p.UpdatedAt.ToString("MMM dd, yyyy")</td>
+                        <td><span class="badge @(p.IsPublished ? "bg-success" : "bg-secondary")">@(p.IsPublished ? "Published" : "Draft")</span></td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-ga-primary btn-ga-sm">Edit Content</a>
+                                <a asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="@p.Slug" target="_blank" class="btn btn-ga-secondary btn-ga-sm">Preview</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

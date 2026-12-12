@@ -1,0 +1,93 @@
+@model GiveAid.ViewModels.AdminDonationFilterViewModel
+@{
+    ViewData["Title"] = "Donation Management";
+}
+
+<div class="ga-card-static p-4 mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Search Donor or Transaction ID</label>
+            <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="GA-2026..., donor name, email" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Filter by Cause</label>
+            <select name="causeId" class="form-select">
+                <option value="">All Causes</option>
+                @foreach (var c in Model.Causes)
+                {
+                    <option value="@c.Id" selected="@(Model.CauseId == c.Id)">@c.Title</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Transaction Status</label>
+            <select name="status" class="form-select">
+                <option value="">All Statuses</option>
+                @foreach (DonationStatus st in Enum.GetValues(typeof(DonationStatus)))
+                {
+                    <option value="@st" selected="@(Model.Status == st)">@st</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-ga-primary">Filter</button>
+        </div>
+    </form>
+</div>
+
+<div class="ga-card-static p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">All Donations (@Model.Donations.Count)</h5>
+        <span class="badge bg-espresso text-offwhite px-3 py-2 rounded-pill">
+            Filtered Successful Total: <strong class="text-orange">$@Model.FilteredTotalAmount.ToString("N2")</strong>
+        </span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table ga-table mb-0">
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Donor</th>
+                    <th>Cause</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model.Donations)
+                {
+                    <tr>
+                        <td><code>@d.TransactionId</code></td>
+                        <td>
+                            <div class="fw-semibold">@d.DonorName</div>
+                            <small class="text-body-warm">@d.DonorEmail</small>
+                        </td>
+                        <td>@d.Cause?.Title</td>
+                        <td class="fw-bold text-orange">$@d.Amount.ToString("N2")</td>
+                        <td class="small">@d.PaymentMethod (••@d.CardLastFour)</td>
+                        <td class="small">@d.DonatedAt.ToString("MMM dd, yyyy HH:mm")</td>
+                        <td>
+                            <form asp-action="UpdateStatus" method="post" class="d-flex gap-1">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@d.Id" />
+                                <select name="status" class="form-select form-select-sm" style="width: 120px;" onchange="this.form.submit()">
+                                    @foreach (DonationStatus st in Enum.GetValues(typeof(DonationStatus)))
+                                    {
+                                        <option value="@st" selected="@(d.Status == st)">@st</option>
+                                    }
+                                </select>
+                            </form>
+                        </td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@d.Id" class="btn btn-ga-secondary btn-ga-sm">Details</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,60 @@
+@model GiveAid.Models.AboutPage
+@{
+    ViewData["Title"] = Model.Title;
+    var allPages = ViewBag.AboutPages as List<GiveAid.Models.AboutPage> ?? new List<GiveAid.Models.AboutPage>();
+}
+
+<section class="bg-sage border-bottom border-2 border-dark py-5">
+    <div class="container">
+        <span class="ga-section-eyebrow">About Give-AID</span>
+        <h1 class="display-5 mb-2">@Model.Title</h1>
+        @if (!string.IsNullOrEmpty(Model.Subtitle))
+        {
+            <p class="lead text-body-warm mb-0" style="max-width: 720px;">@Model.Subtitle</p>
+        }
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="ga-card-static p-3 sticky-top" style="top: 95px;">
+                    <h6 class="px-3 pt-2 pb-2 border-bottom border-2 border-dark mb-2">About Us Directory</h6>
+                    <div class="list-group list-group-flush">
+                        @foreach (var p in allPages)
+                        {
+                            var active = p.Slug.Equals(Model.Slug, StringComparison.OrdinalIgnoreCase);
+                            <a asp-controller="Home" asp-action="About" asp-route-slug="@p.Slug"
+                               class="list-group-item list-group-item-action rounded-3 mb-1 border-0 fw-semibold @(active ? "bg-espresso text-offwhite" : "text-heading")">
+                                <i class="fa-solid @(active ? "fa-circle-dot text-orange" : "fa-angle-right text-orange") me-2"></i>@p.Title
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="ga-card-static p-4 p-lg-5">
+                    @if (!string.IsNullOrEmpty(Model.BannerImageUrl))
+                    {
+                        <div class="ga-media-frame mb-4">
+                            <img src="@Model.BannerImageUrl" alt="@Model.Title" class="w-100" style="max-height: 300px; object-fit: cover;" />
+                        </div>
+                    }
+                    <div style="white-space: pre-line; font-size: 1.04rem; line-height: 1.8;" class="text-heading">
+                        @Model.Content
+                    </div>
+                    <hr class="my-4" />
+                    <div class="d-flex flex-wrap gap-3">
+                        <a asp-controller="Donation" asp-action="Create" class="btn btn-ga-primary">
+                            <i class="fa-solid fa-heart"></i> Support Our Causes
+                        </a>
+                        <a asp-controller="Programme" asp-action="Index" class="btn btn-ga-secondary">
+                            Explore Upcoming Programmes
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,63 @@
+@model List<GiveAid.Models.Programme>
+@{
+    ViewData["Title"] = "Programme Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="mb-0 text-body-warm">Create NGO programmes, set locations/dates, and toggle Upcoming or Completed status.</p>
+    <a asp-action="Create" class="btn btn-ga-primary btn-ga-sm"><i class="fa-solid fa-plus"></i> Add Programme</a>
+</div>
+
+<div class="ga-card-static p-4">
+    <div class="table-responsive">
+        <table class="table ga-table mb-0">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Programme</th>
+                    <th>Organizing NGO</th>
+                    <th>Date &amp; Location</th>
+                    <th>Participants</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td><img src="@p.ImageUrl" alt="@p.Title" class="rounded border border-dark" style="width: 68px; height: 46px; object-fit: cover;" /></td>
+                        <td class="fw-bold">@p.Title</td>
+                        <td class="small">@p.NGO?.Name</td>
+                        <td class="small">
+                            <div>@p.StartDate.ToString("MMM dd, yyyy")</div>
+                            <div class="text-body-warm">@p.Location</div>
+                        </td>
+                        <td>
+                            <a asp-action="Participants" asp-route-id="@p.Id" class="badge bg-sage text-heading border border-dark text-decoration-none">
+                                @p.Participants.Count / @p.MaxParticipants
+                            </a>
+                        </td>
+                        <td>
+                            <form asp-action="ToggleStatus" asp-route-id="@p.Id" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm rounded-pill @(p.Status == ProgrammeStatus.Upcoming ? "btn-warning" : "btn-dark")">
+                                    @p.Status (Switch)
+                                </button>
+                            </form>
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-ga-secondary btn-ga-sm">Edit</a>
+                                <form asp-action="Delete" asp-route-id="@p.Id" method="post" onsubmit="return confirm('Delete this programme?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

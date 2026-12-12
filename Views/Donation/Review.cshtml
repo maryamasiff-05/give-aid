@@ -1,0 +1,88 @@
+@model GiveAid.ViewModels.DonationCreateViewModel
+@{
+    ViewData["Title"] = "Review Donation";
+    var maskedCard = ViewBag.MaskedCard as string ?? "**** **** **** 0000";
+    var cardLastFour = ViewBag.CardLastFour as string ?? "0000";
+}
+
+<section class="bg-sage border-bottom border-2 border-dark py-5">
+    <div class="container">
+        <span class="ga-doodle-badge"><i class="fa-solid fa-clipboard-check text-orange"></i> Step 2 of 2</span>
+        <h1 class="display-5 mb-2">Review &amp; Confirm Your Donation</h1>
+        <p class="lead text-body-warm mb-0">Please verify your cause, amount, and donor details before confirming.</p>
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="ga-card-static p-4 p-lg-5 bg-white">
+                    <h4 class="mb-4 pb-3 border-bottom">Donation Summary</h4>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <div class="small text-body-warm">Selected Cause</div>
+                            <div class="fw-bold fs-5 text-heading">@Model.CauseTitle</div>
+                        </div>
+                        <div class="col-sm-6 text-sm-end">
+                            <div class="small text-body-warm">Donation Amount</div>
+                            <div class="fw-bold fs-3 text-orange">$@Model.Amount.ToString("N2")</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-offwhite border border-2 border-dark rounded-4 p-4 mb-4">
+                        <div class="row g-3 small">
+                            <div class="col-sm-6">
+                                <div class="text-body-warm">Donor Name</div>
+                                <div class="fw-bold text-heading">@Model.DonorName</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-body-warm">Donor Email</div>
+                                <div class="fw-bold text-heading">@Model.DonorEmail</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-body-warm">Payment Method</div>
+                                <div class="fw-bold text-heading">@Model.PaymentMethod</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-body-warm">Simulated Card Reference</div>
+                                <div class="fw-bold text-heading"><code>@maskedCard</code> (@Model.CardHolderName)</div>
+                            </div>
+                            @if (!string.IsNullOrEmpty(Model.Notes))
+                            {
+                                <div class="col-12">
+                                    <div class="text-body-warm">Note</div>
+                                    <div class="fw-semibold text-heading">@Model.Notes</div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <form asp-action="Confirm" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="causeId" value="@Model.CauseId" />
+                        <input type="hidden" name="amount" value="@Model.Amount" />
+                        <input type="hidden" name="donorName" value="@Model.DonorName" />
+                        <input type="hidden" name="donorEmail" value="@Model.DonorEmail" />
+                        <input type="hidden" name="donorPhone" value="@Model.DonorPhone" />
+                        <input type="hidden" name="donorAddress" value="@Model.DonorAddress" />
+                        <input type="hidden" name="paymentMethod" value="@Model.PaymentMethod" />
+                        <input type="hidden" name="cardHolderName" value="@Model.CardHolderName" />
+                        <input type="hidden" name="cardLastFour" value="@cardLastFour" />
+                        <input type="hidden" name="notes" value="@Model.Notes" />
+
+                        <div class="d-flex flex-wrap justify-content-between gap-3">
+                            <a asp-action="Create" asp-route-causeId="@Model.CauseId" class="btn btn-ga-secondary">
+                                <i class="fa-solid fa-arrow-left"></i> Edit Details
+                            </a>
+                            <button type="submit" class="btn btn-ga-primary btn-lg">
+                                <i class="fa-solid fa-circle-check"></i> Confirm Donation ($@Model.Amount.ToString("N2"))
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

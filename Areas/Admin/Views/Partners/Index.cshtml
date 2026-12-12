@@ -1,0 +1,48 @@
+@model List<GiveAid.Models.Partner>
+@{
+    ViewData["Title"] = "Partner Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="mb-0 text-body-warm">Manage corporate sponsors, foundations, and partner organizations.</p>
+    <a asp-action="Create" class="btn btn-ga-primary btn-ga-sm"><i class="fa-solid fa-plus"></i> Add Partner</a>
+</div>
+
+<div class="ga-card-static p-4">
+    <div class="table-responsive">
+        <table class="table ga-table mb-0">
+            <thead>
+                <tr>
+                    <th>Logo</th>
+                    <th>Partner Name</th>
+                    <th>Type</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td><img src="@p.LogoUrl" alt="@p.Name" class="rounded border border-dark bg-white p-1" style="width: 72px; height: 42px; object-fit: contain;" /></td>
+                        <td class="fw-bold">@p.Name</td>
+                        <td><span class="ga-badge-upcoming">@p.PartnerType</span></td>
+                        <td class="small">@p.ContactEmail</td>
+                        <td><span class="badge @(p.IsActive ? "bg-success" : "bg-secondary")">@(p.IsActive ? "Active" : "Inactive")</span></td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-ga-secondary btn-ga-sm">View</a>
+                                <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-ga-dark btn-ga-sm">Edit</a>
+                                <form asp-action="Delete" asp-route-id="@p.Id" method="post" onsubmit="return confirm('Delete this partner?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

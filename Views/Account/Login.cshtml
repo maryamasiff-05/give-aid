@@ -1,0 +1,102 @@
+@model GiveAid.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Role-Based Login";
+    var isAdminTab = string.Equals(Model.LoginRole, "Admin", StringComparison.OrdinalIgnoreCase);
+}
+
+<section class="bg-sage border-bottom border-2 border-dark py-5">
+    <div class="container">
+        <partial name="_AlertsPartial" />
+        <div class="row justify-content-center align-items-center g-5">
+            <div class="col-lg-5 d-none d-lg-block">
+                <span class="ga-doodle-badge"><i class="fa-solid fa-lock text-orange"></i> Role-Based Access</span>
+                <h1 class="display-5 mb-3">Welcome Back to Give-AID</h1>
+                <p class="text-body-warm mb-4">
+                    Select your account role to sign in securely via ASP.NET Core Identity. Members access donations and programmes; Administrators manage the coalition platform.
+                </p>
+                <div class="ga-card-static p-4 bg-white">
+                    <h6 class="mb-2"><i class="fa-solid fa-key text-orange me-2"></i>Local Development Demo Accounts</h6>
+                    <div class="small text-body-warm mb-2">
+                        <strong>Admin:</strong> <code>admin@giveaid.org</code> / <code>Admin@123!</code>
+                    </div>
+                    <div class="small text-body-warm mb-0">
+                        <strong>Member:</strong> <code>sarah.khan@example.com</code> / <code>User@123!</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="ga-card-static p-4 p-lg-5 bg-white">
+                    <div class="text-center mb-4">
+                        <h2 class="mb-1">Sign In to Your Portal</h2>
+                        <p class="small text-body-warm mb-0">Choose your role before entering credentials</p>
+                    </div>
+
+                    <form asp-action="Login" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="ReturnUrl" />
+                        <input type="hidden" asp-for="LoginRole" id="LoginRole" />
+
+                        <!-- Role Switcher Tabs -->
+                        <div class="ga-role-tabs">
+                            <button type="button" class="ga-role-tab @(!isAdminTab ? "active" : "")" data-role-tab="User">
+                                <i class="fa-solid fa-hand-holding-heart"></i> Member / Donor
+                            </button>
+                            <button type="button" class="ga-role-tab @(isAdminTab ? "active" : "")" data-role-tab="Admin">
+                                <i class="fa-solid fa-user-shield"></i> Administrator
+                            </button>
+                        </div>
+
+                        <div id="roleLoginHint" class="small text-body-warm bg-sage-soft border border-dark rounded-3 p-2 px-3 mb-4">
+                            @if (isAdminTab)
+                            {
+                                <span><i class="fa-solid fa-shield-halved me-1 text-orange"></i> Administrator sign-in redirects directly to the Give-AID Admin Control Panel.</span>
+                            }
+                            else
+                            {
+                                <span><i class="fa-solid fa-user-heart me-1 text-orange"></i> Member sign-in opens your personal Dashboard, donations, and programmes.</span>
+                            }
+                        </div>
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger border-2 border-dark rounded-4 small mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" placeholder="you@example.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" class="form-control" placeholder="Enter your password" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input asp-for="RememberMe" class="form-check-input border-2 border-dark" />
+                                <label asp-for="RememberMe" class="form-check-label small"></label>
+                            </div>
+                            <a asp-area="Admin" asp-controller="Account" asp-action="Login" class="small fw-semibold text-orange text-decoration-none">
+                                Dedicated Admin Login &rarr;
+                            </a>
+                        </div>
+
+                        <button type="submit" class="btn btn-ga-primary btn-lg w-100">
+                            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                        </button>
+
+                        <div class="text-center mt-4 pt-3 border-top">
+                            <span class="small text-body-warm">New to Give-AID?</span>
+                            <a asp-action="Register" class="small fw-bold text-orange text-decoration-none ms-1">Create a Member Account &rarr;</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

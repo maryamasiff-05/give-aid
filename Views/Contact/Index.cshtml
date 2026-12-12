@@ -1,0 +1,103 @@
+@model GiveAid.ViewModels.ContactUsViewModel
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<section class="bg-sage border-bottom border-2 border-dark py-5">
+    <div class="container">
+        <span class="ga-section-eyebrow">Get In Touch</span>
+        <h1 class="display-5 mb-2">Contact Give-AID</h1>
+        <p class="lead text-body-warm mb-0" style="max-width: 700px;">
+            Have questions about partnering, donating, or NGO verification? Send us a message directly.
+        </p>
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        <partial name="_AlertsPartial" />
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <div class="ga-card-static p-4 bg-espresso text-offwhite h-100">
+                    <h4 class="text-offwhite mb-4">Coalition Office Details</h4>
+                    <div class="d-flex flex-column gap-4">
+                        <div class="d-flex gap-3">
+                            <span class="ga-brand-badge flex-shrink-0"><i class="fa-solid fa-location-dot"></i></span>
+                            <div>
+                                <div class="small opacity-75">Office Address</div>
+                                <div class="fw-semibold">@Model.ContactSettings.GetValueOrDefault("Contact_Address", "450 Solidarity Avenue, Suite 300, Chicago, IL")</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <span class="ga-brand-badge flex-shrink-0"><i class="fa-solid fa-envelope"></i></span>
+                            <div>
+                                <div class="small opacity-75">Email Address</div>
+                                <div class="fw-semibold">@Model.ContactSettings.GetValueOrDefault("Contact_Email", "support@giveaid.org")</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <span class="ga-brand-badge flex-shrink-0"><i class="fa-solid fa-phone"></i></span>
+                            <div>
+                                <div class="small opacity-75">Phone Helpline</div>
+                                <div class="fw-semibold">@Model.ContactSettings.GetValueOrDefault("Contact_Phone", "+1 (555) 234-8900")</div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <span class="ga-brand-badge flex-shrink-0"><i class="fa-solid fa-clock"></i></span>
+                            <div>
+                                <div class="small opacity-75">Operating Hours</div>
+                                <div class="fw-semibold">@Model.ContactSettings.GetValueOrDefault("Contact_Hours", "Monday – Saturday, 9:00 AM – 6:00 PM")</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="ga-card-static p-4 p-lg-5">
+                    <h3 class="mb-3">Send Us a Message</h3>
+                    <form asp-action="Index" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Name" class="form-label"></label>
+                                <input asp-for="Name" class="form-control" placeholder="Full Name" />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label"></label>
+                                <input asp-for="Email" class="form-control" placeholder="you@example.com" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Phone" class="form-label"></label>
+                                <input asp-for="Phone" class="form-control" placeholder="+1 555 000 0000" />
+                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Subject" class="form-label"></label>
+                                <input asp-for="Subject" class="form-control" placeholder="Subject" />
+                                <span asp-validation-for="Subject" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Message" class="form-label"></label>
+                                <textarea asp-for="Message" rows="5" class="form-control" placeholder="How can our team assist you?"></textarea>
+                                <span asp-validation-for="Message" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn btn-ga-primary">
+                                    <i class="fa-solid fa-paper-plane"></i> Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

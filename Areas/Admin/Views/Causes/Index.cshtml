@@ -1,0 +1,52 @@
+@model List<GiveAid.Models.Cause>
+@{
+    ViewData["Title"] = "Donation Causes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="mb-0 text-body-warm">Manage all charitable causes displayed on the homepage and donation form.</p>
+    <a asp-action="Create" class="btn btn-ga-primary btn-ga-sm"><i class="fa-solid fa-plus"></i> Add New Cause</a>
+</div>
+
+<div class="ga-card-static p-4">
+    <div class="table-responsive">
+        <table class="table ga-table mb-0">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Title</th>
+                    <th>Goal</th>
+                    <th>Donations</th>
+                    <th>Order</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td><img src="@c.ImageUrl" alt="@c.Title" class="rounded border border-dark" style="width: 64px; height: 44px; object-fit: cover;" /></td>
+                        <td>
+                            <div class="fw-bold">@c.Title</div>
+                            <small class="text-body-warm">@c.ShortDescription</small>
+                        </td>
+                        <td class="fw-semibold">$@c.GoalAmount.ToString("N0")</td>
+                        <td>@c.Donations.Count</td>
+                        <td>@c.DisplayOrder</td>
+                        <td><span class="badge @(c.IsActive ? "bg-success" : "bg-secondary")">@(c.IsActive ? "Active" : "Inactive")</span></td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-ga-secondary btn-ga-sm">Edit</a>
+                                <form asp-action="Delete" asp-route-id="@c.Id" method="post" onsubmit="return confirm('Delete this cause?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+@model GiveAid.ViewModels.DonationSettingsEditViewModel
+@{
+    ViewData["Title"] = "Donation Page & Link Management";
+    var causes = ViewBag.Causes as List<GiveAid.Models.Cause> ?? new List<GiveAid.Models.Cause>();
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="ga-card-static p-4 p-lg-5">
+            <h5 class="mb-3">Manage Donation Page Content &amp; Instructions</h5>
+            <form asp-action="Index" method="post">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label asp-for="FeaturedLinkLabel" class="form-label"></label>
+                    <input asp-for="FeaturedLinkLabel" class="form-control" />
+                    <span asp-validation-for="FeaturedLinkLabel" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PageTitle" class="form-label"></label>
+                    <input asp-for="PageTitle" class="form-control" />
+                    <span asp-validation-for="PageTitle" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PageSubtitle" class="form-label"></label>
+                    <input asp-for="PageSubtitle" class="form-control" />
+                    <span asp-validation-for="PageSubtitle" class="text-danger small"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Instructions" class="form-label"></label>
+                    <textarea asp-for="Instructions" rows="6" class="form-control"></textarea>
+                    <span asp-validation-for="Instructions" class="text-danger small"></span>
+                </div>
+                <button type="submit" class="btn btn-ga-primary">Save Donation Page Settings</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="ga-card-static p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Direct Cause Donation Links</h5>
+                <a asp-controller="Causes" asp-action="Index" class="btn btn-ga-secondary btn-ga-sm">Manage Causes</a>
+            </div>
+            <p class="small text-body-warm">Copy or preview direct links to pre-select each cause on the Donation checkout page:</p>
+            <ul class="list-group list-group-flush small">
+                @foreach (var c in causes)
+                {
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-bold text-heading">@c.Title</div>
+                            <code>/Donation/Create?causeId=@c.Id</code>
+                        </div>
+                        <a asp-area="" asp-controller="Donation" asp-action="Create" asp-route-causeId="@c.Id" target="_blank" class="btn btn-ga-secondary btn-ga-sm">
+                            Open
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+@section Scripts { <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /> }

@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Give-AID | NGO & Charity Platform</title>
+
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5 & Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Top Navbar -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg ga-navbar">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="ga-brand-badge"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                    <span>Give-AID</span>
+                </a>
+                <button class="navbar-toggler border-2 border-dark" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Donation" asp-action="Create">Donate</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="HelpCentre">Help Centre</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                About Us
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="read-about-us">Read About Us</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="what-we-do">What We Do</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="our-mission">Our Mission</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="our-team">Our Team</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="career-with-us">Career With Us</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="our-achievements">Our Achievements</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="our-supporters">Our Supporters</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="NGO" asp-action="Index"><i class="fa-solid fa-building-ngo me-2 text-orange"></i>Registered NGOs</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Programme" asp-action="Index"><i class="fa-solid fa-calendar-check me-2 text-orange"></i>Programmes</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Contact" asp-action="Index"><i class="fa-solid fa-envelope me-2 text-orange"></i>Contact Us</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Partners">Our Partners</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a class="btn btn-ga-dark btn-ga-sm" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                                    <i class="fa-solid fa-gauge-high"></i> Admin Panel
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-ga-secondary btn-ga-sm" asp-area="" asp-controller="Account" asp-action="Dashboard">
+                                    <i class="fa-solid fa-user-circle"></i> Dashboard
+                                </a>
+                            }
+                            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-ga-primary btn-ga-sm">
+                                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn btn-ga-secondary btn-ga-sm" asp-area="" asp-controller="Account" asp-action="Register">
+                                Register
+                            </a>
+                            <a class="btn btn-ga-primary btn-ga-sm" asp-area="" asp-controller="Account" asp-action="Login">
+                                Login
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <!-- Deep Espresso Footer -->
+    <footer class="ga-footer mt-auto">
+        <div class="container">
+            <div class="row g-4 pb-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="ga-brand-badge"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                        <span class="font-display fs-4 fw-bold text-offwhite">Give-AID</span>
+                    </div>
+                    <p class="small text-offwhite opacity-75 mb-3">
+                        Connecting verified NGOs, corporate partners, and compassionate citizens on one transparent platform to uplift communities worldwide.
+                    </p>
+                    <a asp-area="" asp-controller="Donation" asp-action="Create" class="btn btn-ga-primary btn-ga-sm">
+                        <i class="fa-solid fa-heart"></i> Donate Now
+                    </a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-bold mb-3">Explore</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a asp-area="" asp-controller="Donation" asp-action="Create">Donate</a></li>
+                        <li><a asp-area="" asp-controller="Programme" asp-action="Index">Programmes</a></li>
+                        <li><a asp-area="" asp-controller="NGO" asp-action="Index">Featured NGOs</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Partners">Our Partners</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold mb-3">About Give-AID</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="what-we-do">What We Do</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="our-mission">Our Mission</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="our-team">Our Team</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="our-achievements">Our Achievements</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="About" asp-route-slug="career-with-us">Career With Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold mb-3">Support &amp; Access</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a asp-area="" asp-controller="Home" asp-action="HelpCentre">Help Centre &amp; FAQs</a></li>
+                        <li><a asp-area="" asp-controller="Contact" asp-action="Index">Contact Us</a></li>
+                        <li><a asp-area="" asp-controller="Account" asp-action="Login">Member Login</a></li>
+                        <li><a asp-area="Admin" asp-controller="Account" asp-action="Login"><i class="fa-solid fa-shield-halved me-1 text-orange"></i>Admin Portal Login</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="ga-footer-divider" />
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small opacity-75 pt-2 gap-2">
+                <span>&copy; @DateTime.Now.Year Give-AID Foundation Coalition. All rights reserved.</span>
+                <span>Built with ASP.NET Core MVC, Entity Framework Core &amp; SQL Server</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

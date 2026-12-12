@@ -1,0 +1,153 @@
+@model GiveAid.ViewModels.DonationCreateViewModel
+@{
+    ViewData["Title"] = "Make a Donation";
+    var headline = Model.PageSettings.GetValueOrDefault("Donation_PageTitle", "Fuel Verified Community Impact");
+    var subtitle = Model.PageSettings.GetValueOrDefault("Donation_PageSubtitle", "Choose a social cause, review your contribution, and generate an instant transparent receipt.");
+    var instructions = Model.PageSettings.GetValueOrDefault("Donation_Instructions", "Select a cause, enter an amount, provide donor info, and complete the simulated payment.");
+    var banner = Model.PageSettings.GetValueOrDefault("Donation_FeaturedLinkLabel", "100% Transparent Coalition Giving");
+}
+
+<section class="bg-sage border-bottom border-2 border-dark py-5">
+    <div class="container">
+        <span class="ga-doodle-badge"><i class="fa-solid fa-shield-heart text-orange"></i> @banner</span>
+        <h1 class="display-5 mb-2">@headline</h1>
+        <p class="lead text-body-warm mb-0" style="max-width: 720px;">@subtitle</p>
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        <partial name="_AlertsPartial" />
+
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <div class="ga-card-static p-4 p-lg-5 bg-white">
+                    <h3 class="mb-4">Donation Checkout (Step 1 of 2: Enter Details)</h3>
+
+                    <form asp-action="Review" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger border-2 border-dark rounded-4 small mb-4"></div>
+
+                        <!-- 1. Select Cause -->
+                        <div class="mb-4">
+                            <label asp-for="CauseId" class="form-label"></label>
+                            <select asp-for="CauseId" class="form-select">
+                                @foreach (var cause in Model.AvailableCauses)
+                                {
+                                    <option value="@cause.Id">@cause.Title — @cause.ShortDescription</option>
+                                }
+                            </select>
+                            <span asp-validation-for="CauseId" class="text-danger small"></span>
+                        </div>
+
+                        <!-- 2. Enter Amount -->
+                        <div class="mb-4">
+                            <label asp-for="Amount" class="form-label"></label>
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <button type="button" class="btn btn-ga-secondary btn-ga-sm" data-amount-preset="25">$25</button>
+                                <button type="button" class="btn btn-ga-primary btn-ga-sm" data-amount-preset="50">$50</button>
+                                <button type="button" class="btn btn-ga-secondary btn-ga-sm" data-amount-preset="100">$100</button>
+                                <button type="button" class="btn btn-ga-secondary btn-ga-sm" data-amount-preset="250">$250</button>
+                                <button type="button" class="btn btn-ga-secondary btn-ga-sm" data-amount-preset="500">$500</button>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-text border-2 border-dark bg-sage fw-bold">$</span>
+                                <input asp-for="Amount" type="number" step="0.01" min="5" class="form-control" />
+                            </div>
+                            <span asp-validation-for="Amount" class="text-danger small"></span>
+                        </div>
+
+                        <!-- 3. Donor Details -->
+                        <h5 class="pt-3 border-top mb-3">Donor Information</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="DonorName" class="form-label"></label>
+                                <input asp-for="DonorName" class="form-control" placeholder="Full Name" />
+                                <span asp-validation-for="DonorName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="DonorEmail" class="form-label"></label>
+                                <input asp-for="DonorEmail" class="form-control" placeholder="donor@example.com" />
+                                <span asp-validation-for="DonorEmail" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="DonorPhone" class="form-label"></label>
+                                <input asp-for="DonorPhone" class="form-control" placeholder="+1 555 010 2200" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="DonorAddress" class="form-label"></label>
+                                <input asp-for="DonorAddress" class="form-control" placeholder="City, Address" />
+                            </div>
+                        </div>
+
+                        <!-- 4. Simulated Payment Method -->
+                        <h5 class="pt-3 border-top mb-2">Simulated Payment Method</h5>
+                        <div class="alert alert-warning border-2 border-dark rounded-4 small mb-3">
+                            <i class="fa-solid fa-flask me-1"></i>
+                            <strong>Academic Demo Notice:</strong> Do NOT enter real bank card details. This simulated payment interface validates formatting only and never stores full card numbers or CVV in SQL Server.
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="PaymentMethod" class="form-label"></label>
+                                <select asp-for="PaymentMethod" class="form-select">
+                                    <option value="@PaymentMethodType.CreditCard">Credit Card (Simulated)</option>
+                                    <option value="@PaymentMethodType.DebitCard">Debit Card (Simulated)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="CardHolderName" class="form-label"></label>
+                                <input asp-for="CardHolderName" class="form-control" placeholder="NAME ON CARD" />
+                                <span asp-validation-for="CardHolderName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="SimulatedCardNumber" class="form-label"></label>
+                                <input asp-for="SimulatedCardNumber" id="SimulatedCardNumber" class="form-control" placeholder="4111 1111 1111 4242" maxlength="19" />
+                                <span asp-validation-for="SimulatedCardNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="CardExpiry" class="form-label"></label>
+                                <input asp-for="CardExpiry" class="form-control" placeholder="08/29" maxlength="5" />
+                                <span asp-validation-for="CardExpiry" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="SimulatedCvv" class="form-label"></label>
+                                <input asp-for="SimulatedCvv" type="password" class="form-control" placeholder="123" maxlength="4" />
+                                <span asp-validation-for="SimulatedCvv" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Notes" class="form-label"></label>
+                                <input asp-for="Notes" class="form-control" placeholder="Optional dedication or message" />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-ga-primary btn-lg w-100">
+                            Review Donation Summary <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="ga-card-static p-4 bg-espresso text-offwhite mb-4">
+                    <h5 class="text-offwhite mb-3"><i class="fa-solid fa-circle-info text-orange me-2"></i>How Donations Work</h5>
+                    <p class="small opacity-75 mb-0" style="white-space: pre-line;">@instructions</p>
+                </div>
+
+                <div class="ga-card-static p-4 bg-white">
+                    <h6 class="mb-3">Why Donate Through Give-AID?</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                        <li><i class="fa-solid fa-check text-orange me-2"></i> Unique Transaction ID on every gift</li>
+                        <li><i class="fa-solid fa-check text-orange me-2"></i> Instant printable official receipt</li>
+                        <li><i class="fa-solid fa-check text-orange me-2"></i> Saved directly to your Member History</li>
+                        <li><i class="fa-solid fa-check text-orange me-2"></i> Zero real card data retained</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

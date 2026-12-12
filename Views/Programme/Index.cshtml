@@ -1,0 +1,62 @@
+@model List<GiveAid.Models.Programme>
+@{
+    ViewData["Title"] = "Welfare Programmes";
+    var activeFilter = ViewBag.ActiveFilter as string ?? "All";
+}
+
+<section class="bg-sage border-bottom border-2 border-dark py-5">
+    <div class="container">
+        <span class="ga-section-eyebrow">Community Action</span>
+        <h1 class="display-5 mb-2">Welfare Programmes &amp; Drives</h1>
+        <p class="lead text-body-warm mb-4" style="max-width: 720px;">
+            Explore upcoming volunteer drives you can join today, as well as completed outreach milestones.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-action="Index" asp-route-status="" class="btn @(activeFilter == "All" ? "btn-ga-primary" : "btn-ga-secondary") btn-ga-sm">All Programmes</a>
+            <a asp-action="Index" asp-route-status="Upcoming" class="btn @(activeFilter == "Upcoming" ? "btn-ga-primary" : "btn-ga-secondary") btn-ga-sm">Upcoming</a>
+            <a asp-action="Index" asp-route-status="Completed" class="btn @(activeFilter == "Completed" ? "btn-ga-primary" : "btn-ga-secondary") btn-ga-sm">Completed</a>
+        </div>
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        <partial name="_AlertsPartial" />
+        <div class="row g-4">
+            @foreach (var prog in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="ga-card h-100 d-flex flex-column">
+                        <img src="@(string.IsNullOrEmpty(prog.ImageUrl) ? "/images/programmes/winter-drive.svg" : prog.ImageUrl)"
+                             alt="@prog.Title" class="w-100 border-bottom border-2 border-dark" style="height: 195px; object-fit: cover;" />
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="@(prog.Status == ProgrammeStatus.Upcoming ? "ga-badge-upcoming" : "ga-badge-completed")">
+                                    @prog.Status
+                                </span>
+                                <small class="fw-semibold text-body-warm">@prog.StartDate.ToString("MMM dd, yyyy")</small>
+                            </div>
+                            <h5 class="mb-2">@prog.Title</h5>
+                            <div class="small text-body-warm mb-1">
+                                <i class="fa-solid fa-building-ngo text-orange me-1"></i> @(prog.NGO?.Name ?? "Give-AID NGO")
+                            </div>
+                            <div class="small text-body-warm mb-3">
+                                <i class="fa-solid fa-location-dot text-orange me-1"></i> @prog.Location
+                            </div>
+                            <p class="small flex-grow-1 mb-3">@prog.Description</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <small class="fw-semibold text-heading">
+                                    <i class="fa-solid fa-users text-orange me-1"></i> @prog.Participants.Count / @prog.MaxParticipants Joined
+                                </small>
+                                <a asp-action="Details" asp-route-id="@prog.Id" class="btn btn-ga-primary btn-ga-sm">
+                                    @(prog.Status == ProgrammeStatus.Upcoming ? "Join Programme" : "View Details")
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

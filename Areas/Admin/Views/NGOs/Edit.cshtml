@@ -1,0 +1,79 @@
+@model GiveAid.ViewModels.NGOFormViewModel
+@{
+    ViewData["Title"] = "Edit NGO";
+}
+
+<div class="ga-card-static p-4 p-lg-5" style="max-width: 820px;">
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ExistingLogoUrl" />
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="RegistrationNumber" class="form-label"></label>
+                <input asp-for="RegistrationNumber" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Mission" class="form-label"></label>
+                <input asp-for="Mission" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" rows="4" class="form-control"></textarea>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Phone" class="form-label"></label>
+                <input asp-for="Phone" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Website" class="form-label"></label>
+                <input asp-for="Website" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="City" class="form-label"></label>
+                <input asp-for="City" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Country" class="form-label"></label>
+                <input asp-for="Country" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="LogoFile" class="form-label">Replace Logo</label>
+                <input asp-for="LogoFile" type="file" accept="image/*" class="form-control" />
+                @if (!string.IsNullOrEmpty(Model.ExistingLogoUrl))
+                {
+                    <img src="@Model.ExistingLogoUrl" alt="Current logo" class="mt-2 rounded border border-dark p-1 bg-white" style="max-height: 60px;" />
+                }
+            </div>
+            <div class="col-md-6 d-flex align-items-center gap-4">
+                <div class="form-check">
+                    <input asp-for="IsFeatured" class="form-check-input border-2 border-dark" />
+                    <label asp-for="IsFeatured" class="form-check-label"></label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="IsActive" class="form-check-input border-2 border-dark" />
+                    <label asp-for="IsActive" class="form-check-label">Active</label>
+                </div>
+            </div>
+            <div class="col-12 d-flex gap-2 pt-3">
+                <button type="submit" class="btn btn-ga-primary">Update NGO</button>
+                <a asp-action="Index" class="btn btn-ga-secondary">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /> }

@@ -1,0 +1,66 @@
+@model GiveAid.Models.ApplicationUser
+@{
+    ViewData["Title"] = $"Member — {Model.FullName}";
+    var roles = ViewBag.Roles as IList<string> ?? new List<string>();
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-ga-secondary btn-ga-sm"><i class="fa-solid fa-arrow-left"></i> Back to Members</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="ga-card-static p-4">
+            <span class="ga-badge-orange mb-2 d-inline-block">@string.Join(", ", roles)</span>
+            <h4>@Model.FullName</h4>
+            <p class="small text-body-warm mb-3">@Model.Email &bull; @Model.PhoneNumber</p>
+            <div class="small d-flex flex-column gap-2">
+                <div><strong>Address:</strong> @Model.Address</div>
+                <div><strong>City / Country:</strong> @Model.City, @Model.Country</div>
+                <div><strong>Profession:</strong> @Model.Profession</div>
+                <div><strong>Gender:</strong> @(Model.Gender ?? "Not specified")</div>
+                <div><strong>Account Status:</strong> @(Model.IsActive ? "Active" : "Suspended")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="ga-card-static p-4 mb-4">
+            <h5 class="mb-3">Donation History (@Model.Donations.Count)</h5>
+            @if (!Model.Donations.Any())
+            {
+                <p class="small text-body-warm mb-0">No donations yet.</p>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush small">
+                    @foreach (var d in Model.Donations)
+                    {
+                        <li class="list-group-item px-0 d-flex justify-content-between">
+                            <span><code>@d.TransactionId</code> — @d.Cause?.Title</span>
+                            <strong class="text-orange">$@d.Amount.ToString("N2")</strong>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+        <div class="ga-card-static p-4">
+            <h5 class="mb-3">Joined Programmes (@Model.ProgrammeParticipations.Count)</h5>
+            @if (!Model.ProgrammeParticipations.Any())
+            {
+                <p class="small text-body-warm mb-0">No joined programmes yet.</p>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush small">
+                    @foreach (var pp in Model.ProgrammeParticipations)
+                    {
+                        <li class="list-group-item px-0 d-flex justify-content-between">
+                            <span>@pp.Programme?.Title</span>
+                            <span class="ga-badge-upcoming">@pp.Status</span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+</div>

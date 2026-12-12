@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" fill="none">
+  <rect width="320" height="120" rx="16" fill="#FFFFFF"/>
+  <rect x="18" y="24" width="72" height="72" rx="18" fill="#281900" stroke="#0B0B0B" stroke-width="3"/>
+  <text x="54" y="69" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">VB</text>
+  <text x="108" y="58" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="20" fill="#1E170C">Veridian Bank</text>
+  <text x="108" y="82" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="13" fill="#5A5448">Verified Give-AID Partner</text>
+</svg>

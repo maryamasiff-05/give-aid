@@ -1,0 +1,111 @@
+@model GiveAid.ViewModels.ProgrammeJoinViewModel
+@{
+    ViewData["Title"] = Model.Programme.Title;
+    var prog = Model.Programme;
+}
+
+<section class="bg-sage border-bottom border-2 border-dark py-5">
+    <div class="container">
+        <a asp-action="Index" class="small fw-bold text-heading text-decoration-none mb-3 d-inline-block">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back to Programmes
+        </a>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="@(prog.Status == ProgrammeStatus.Upcoming ? "ga-badge-upcoming" : "ga-badge-completed")">
+                @prog.Status
+            </span>
+            <span class="ga-badge-orange">@prog.StartDate.ToString("MMMM dd, yyyy")</span>
+        </div>
+        <h1 class="display-5 mb-2">@prog.Title</h1>
+        <p class="lead text-body-warm mb-0">
+            Organized by <strong>@(prog.NGO?.Name ?? "Give-AID NGO")</strong> &bull; @prog.Location
+        </p>
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        <partial name="_AlertsPartial" />
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <div class="ga-media-frame mb-4">
+                    <img src="@(string.IsNullOrEmpty(prog.ImageUrl) ? "/images/programmes/winter-drive.svg" : prog.ImageUrl)"
+                         alt="@prog.Title" class="w-100" style="max-height: 360px; object-fit: cover;" />
+                </div>
+                <div class="ga-card-static p-4">
+                    <h4 class="mb-3">Programme Overview</h4>
+                    <p class="mb-4">@prog.Description</p>
+                    <div class="row g-3 pt-3 border-top">
+                        <div class="col-sm-4">
+                            <div class="small text-body-warm">Start Date</div>
+                            <div class="fw-bold text-heading">@prog.StartDate.ToString("MMM dd, yyyy")</div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="small text-body-warm">Participants</div>
+                            <div class="fw-bold text-heading">@Model.CurrentParticipantsCount / @prog.MaxParticipants</div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="small text-body-warm">People Helped Target</div>
+                            <div class="fw-bold text-heading">@prog.PeopleHelpedCount.ToString("N0")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="ga-card-static p-4 p-lg-5">
+                    <span class="ga-section-eyebrow">Participate</span>
+                    <h3 class="mb-3">Join This Programme</h3>
+
+                    @if (prog.Status != ProgrammeStatus.Upcoming)
+                    {
+                        <div class="alert alert-secondary border border-2 border-dark rounded-4">
+                            <i class="fa-solid fa-flag-checkered me-2"></i>
+                            This programme has been completed. Thank you to all volunteers and supporters!
+                        </div>
+                    }
+                    else if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <p class="mb-4">Please sign in or create a free Give-AID Member account to submit your participation request.</p>
+                        <div class="d-grid gap-2">
+                            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", "Programme", new { id = prog.Id })" class="btn btn-ga-primary">
+                                <i class="fa-solid fa-right-to-bracket"></i> Login to Join Programme
+                            </a>
+                            <a asp-controller="Account" asp-action="Register" class="btn btn-ga-secondary">
+                                Register New Account
+                            </a>
+                        </div>
+                    }
+                    else if (Model.AlreadyJoined)
+                    {
+                        <div class="alert alert-success border border-2 border-dark rounded-4 mb-3">
+                            <i class="fa-solid fa-circle-check me-2"></i>
+                            You have already joined <strong>@prog.Title</strong>!
+                        </div>
+                        <a asp-controller="Account" asp-action="Dashboard" class="btn btn-ga-dark w-100">
+                            View in My Dashboard <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <form asp-action="Join" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="programmeId" value="@prog.Id" />
+                            <div class="mb-3">
+                                <label class="form-label">Participant</label>
+                                <input type="text" class="form-control bg-offwhite" value="@User.Identity.Name" readonly />
+                            </div>
+                            <div class="mb-4">
+                                <label for="interestMessage" class="form-label">Participation Note / Availability (Optional)</label>
+                                <textarea name="interestMessage" id="interestMessage" rows="4" class="form-control"
+                                          placeholder="Share how you would like to contribute or your preferred volunteer shift..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-ga-primary w-100">
+                                <i class="fa-solid fa-hand-fist"></i> Confirm Participation Request
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,61 @@
+@model List<GiveAid.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Registered Members";
+    var search = ViewBag.SearchTerm as string;
+    var roles = ViewBag.UserRoles as Dictionary<string, string> ?? new Dictionary<string, string>();
+}
+
+<div class="ga-card-static p-4 mb-4">
+    <form method="get" class="row g-2 align-items-center" style="max-width: 540px;">
+        <div class="col">
+            <input type="text" name="search" value="@search" class="form-control" placeholder="Search by name, email, city, or profession..." />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-ga-primary btn-ga-sm">Search</button>
+        </div>
+    </form>
+</div>
+
+<div class="ga-card-static p-4">
+    <div class="table-responsive">
+        <table class="table ga-table mb-0">
+            <thead>
+                <tr>
+                    <th>Member</th>
+                    <th>Contact</th>
+                    <th>Location &amp; Profession</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    var roleLabel = roles.GetValueOrDefault(u.Id, "User");
+                    <tr>
+                        <td>
+                            <div class="fw-bold">@u.FullName</div>
+                            <small class="text-body-warm">Joined @u.CreatedAt.ToString("MMM dd, yyyy")</small>
+                        </td>
+                        <td class="small">@u.Email<br />@u.PhoneNumber</td>
+                        <td class="small">@u.City, @u.Country<br /><span class="text-body-warm">@u.Profession</span></td>
+                        <td><span class="badge @(roleLabel.Contains("Admin") ? "bg-dark" : "bg-sage text-heading border border-dark")">@roleLabel</span></td>
+                        <td><span class="badge @(u.IsActive ? "bg-success" : "bg-danger")">@(u.IsActive ? "Active" : "Suspended")</span></td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Details" asp-route-id="@u.Id" class="btn btn-ga-secondary btn-ga-sm">Details</a>
+                                <form asp-action="ToggleActive" asp-route-id="@u.Id" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm rounded-pill @(u.IsActive ? "btn-outline-danger" : "btn-outline-success")">
+                                        @(u.IsActive ? "Suspend" : "Activate")
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

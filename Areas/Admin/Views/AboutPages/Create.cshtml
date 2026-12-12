@@ -1,0 +1,50 @@
+@model GiveAid.Models.AboutPage
+@{
+    ViewData["Title"] = "Create About Page";
+}
+
+<div class="ga-card-static p-4 p-lg-5" style="max-width: 820px;">
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Slug" class="form-label"></label>
+                <input asp-for="Slug" class="form-control" placeholder="e.g. our-history" />
+                <span asp-validation-for="Slug" class="text-danger small"></span>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="DisplayOrder" class="form-label">Order</label>
+                <input asp-for="DisplayOrder" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Subtitle" class="form-label"></label>
+                <input asp-for="Subtitle" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="BannerImageUrl" class="form-label">Banner Image Path</label>
+                <input asp-for="BannerImageUrl" class="form-control" placeholder="/images/hero-charity.svg" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Content" class="form-label"></label>
+                <textarea asp-for="Content" rows="8" class="form-control"></textarea>
+                <span asp-validation-for="Content" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input asp-for="IsPublished" class="form-check-input border-2 border-dark" />
+                    <label asp-for="IsPublished" class="form-check-label">Published</label>
+                </div>
+            </div>
+            <div class="col-12 d-flex gap-2 pt-2">
+                <button type="submit" class="btn btn-ga-primary">Save Page</button>
+                <a asp-action="Index" class="btn btn-ga-secondary">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /> }
